@@ -225,7 +225,7 @@ input[type=checkbox]{width:18px;height:18px;padding:0;accent-color:var(--accent)
   <div class="wrap hd">
     <span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 5 13.5h6L9.5 22 19 9.5h-6.2z" fill="#ffd23f" stroke="#fff" stroke-width="1" stroke-linejoin="round"/></svg></span>
     <div class="brand"><span class="sub">Phòng Kế hoạch Vật tư · Điện lực Chợ Lớn</span><h1 id="h1Title">Tiếp nhận <em>công tơ</em></h1></div>
-    <div class="mode" aria-label="Chọn luồng"><a href="#tong-quan" data-mode="tn">Tiếp nhận</a><a href="#tra-tong-quan" data-mode="tra">Chuyển trả</a></div>
+    <div class="mode" aria-label="Chọn luồng"><a href="#tong-quan" data-mode="tn">Tiếp nhận</a><a href="#tra-tong-quan" data-mode="tra">Chuyển trả</a><a href="#kiem-dinh" data-mode="kd">Kiểm định</a></div>
     <span class="sync off" id="sync" title="Trạng thái đồng bộ">Đang kết nối…</span>
   </div>
   <nav class="tabs" aria-label="Các mục"><div class="wrap in">
@@ -239,6 +239,7 @@ input[type=checkbox]{width:18px;height:18px;padding:0;accent-color:var(--accent)
     <a data-m="tra" hidden href="#tra-chi-tiet" data-v="tra-chi-tiet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg><span>Chi tiết trả</span></a>
     <a data-m="tra" hidden href="#tra-nhat-ky" data-v="tra-nhat-ky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Nhật ký trả</span></a>
     <a data-m="tra" hidden href="#tra-danh-muc" data-v="tra-danh-muc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 11v5M9.5 13.5h5"/></svg><span>Văn bản giao trả</span></a>
+    <a data-m="kd" hidden href="#kiem-dinh" data-v="kiem-dinh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 13a7.97 7.97 0 0 0 0-2l2-1.5-2-3.5-2.4 1a8 8 0 0 0-1.7-1L16 3h-4l-.3 2a8 8 0 0 0-1.7 1l-2.4-1-2 3.5L6.6 11a8 8 0 0 0 0 2l-2 1.5 2 3.5 2.4-1a8 8 0 0 0 1.7 1L9 21h4l.3-2a8 8 0 0 0 1.7-1l2.4 1 2-3.5-2-1.5z"/></svg><span>Kiểm định - Lập trình</span></a>
   </div></nav>
 </header>
 <nav class="bottom" aria-label="Các mục">
@@ -252,6 +253,7 @@ input[type=checkbox]{width:18px;height:18px;padding:0;accent-color:var(--accent)
   <a data-m="tra" hidden href="#tra-chi-tiet" data-v="tra-chi-tiet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg><span>Chi tiết</span></a>
   <a data-m="tra" hidden href="#tra-nhat-ky" data-v="tra-nhat-ky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Nhật ký</span></a>
   <a data-m="tra" hidden href="#tra-danh-muc" data-v="tra-danh-muc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 11v5M9.5 13.5h5"/></svg><span>Danh mục</span></a>
+  <a data-m="kd" hidden href="#kiem-dinh" data-v="kiem-dinh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 13a7.97 7.97 0 0 0 0-2l2-1.5-2-3.5-2.4 1a8 8 0 0 0-1.7-1L16 3h-4l-.3 2a8 8 0 0 0-1.7 1l-2.4-1-2 3.5L6.6 11a8 8 0 0 0 0 2l-2 1.5 2 3.5 2.4-1a8 8 0 0 0 1.7 1L9 21h4l.3-2a8 8 0 0 0 1.7-1l2.4 1 2-3.5-2-1.5z"/></svg><span>Kiểm định</span></a>
 </nav>
 
 <main class="wrap">
@@ -439,6 +441,53 @@ input[type=checkbox]{width:18px;height:18px;padding:0;accent-color:var(--accent)
         <div class="full" id="cMsg" hidden></div>
         <div class="full"><button class="primary" type="submit">Thêm dòng</button></div>
       </form>
+    </div>
+  </section>
+
+  <!-- ===== KIỂM ĐỊNH - LẬP TRÌNH ĐIỆN KẾ ===== -->
+  <section class="view" id="v-kiem-dinh" hidden>
+    <div class="sec-head">
+      <div><h2>Kiểm định - Lập trình điện kế</h2><p class="hint">Theo dõi công tơ gửi Công ty Thí nghiệm Điện lực để kiểm định/lập trình lại, phục vụ từng công trình/phương án: đã đề nghị bao nhiêu, đã nhận lại bao nhiêu, đã cấp phát cho công trình bao nhiêu.</p></div>
+    </div>
+    <div class="tiles">
+      <div class="tile"><span class="k">Tổng đề nghị</span><span class="v" id="kdGiao">–</span></div>
+      <div class="tile"><span class="k">Đã nhận lại</span><span class="v" id="kdNhan">–</span></div>
+      <div class="tile"><span class="k">Còn chưa nhận</span><span class="v" id="kdConNhan">–</span></div>
+      <div class="tile meter"><span class="k">Đã cấp phát</span><span class="v" id="kdCapPhat">–</span></div>
+    </div>
+    <div class="panel">
+      <div class="sec-head"><h2>Danh mục công trình/phương án</h2></div>
+      <p class="hint">Mỗi công trình/phương án gom các đợt đề nghị kiểm định/lập trình liên quan để theo dõi tổng thể.</p>
+      <div class="tablewrap" style="margin-top:12px"><table>
+        <thead><tr><th>Tên công trình/phương án</th><th>Số văn bản</th><th>Ngày</th><th class="n">Đề nghị</th><th class="n">Đã nhận</th><th class="n">Đã cấp phát</th><th></th></tr></thead>
+        <tbody id="ctBody"></tbody></table></div>
+    </div>
+    <div class="panel">
+      <h2>Thêm công trình/phương án mới</h2>
+      <form class="entry" id="fCtNew" style="margin-top:12px" novalidate>
+        <label class="full">Tên công trình/phương án<input id="ctTen" placeholder="VD: Sửa chữa hoán chuyển xử lý quá tải, non tải trạm CC Trường Đua lô 1" required></label>
+        <label>Số văn bản liên quan<input id="ctSoVb" placeholder="VD: 2075/QLHTĐĐ"></label>
+        <label>Ngày văn bản<input type="date" id="ctNgay"></label>
+        <label class="full">Ghi chú<input id="ctGhi"></label>
+        <div class="full" id="ctMsg" hidden></div>
+        <div class="full"><button class="primary" type="submit">Thêm công trình</button></div>
+      </form>
+    </div>
+    <div class="panel">
+      <div class="sec-head"><h2>Nhập đề nghị lập trình/kiểm định từ PDF</h2></div>
+      <p class="hint">Thả file PDF "Đề nghị lập trình/kiểm định điện kế" gửi Công ty Thí nghiệm Điện lực. Trang tự đọc số, ngày văn bản, kính gửi và bảng vật tư. Riêng công trình/phương án chỉ là GỢI Ý đọc từ đoạn "Căn cứ…" trong văn bản (không phải ô dữ liệu rõ ràng, dễ đọc sai) — luôn kiểm tra kỹ rồi mới chọn công trình có sẵn hoặc nhập công trình mới trước khi lưu.</p>
+      <div class="dropzone" id="dnDrop" style="margin-top:12px">
+        <span>Kéo thả file PDF đề nghị vào đây, hoặc</span>
+        <label class="filebtn"><input type="file" id="dnFile" accept=".pdf,application/pdf" multiple><span>Chọn file PDF đề nghị</span></label>
+      </div>
+      <div id="dnMsg" hidden style="margin-top:12px"></div>
+      <div id="dnOut" style="margin-top:12px;display:grid;gap:12px"></div>
+    </div>
+    <div class="panel">
+      <div class="sec-head"><h2>Danh sách đề nghị đang theo dõi</h2></div>
+      <div class="tablewrap" style="margin-top:12px"><table>
+        <thead><tr><th>Số văn bản</th><th>Ngày</th><th>Công trình/phương án</th><th class="n">Đề nghị</th><th class="n">Đã nhận</th><th class="n">Đã cấp phát</th><th>Tiếp nhận</th><th>Cấp phát</th><th></th></tr></thead>
+        <tbody id="dnltBody"></tbody></table></div>
     </div>
   </section>
 
@@ -637,7 +686,7 @@ input[type=checkbox]{width:18px;height:18px;padding:0;accent-color:var(--accent)
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
 (function(){
-const S={raw:{},isAdmin:false,trashTb:{},trashCp:{},trashVt:{},trashKh:{},tb:{},cp:{},ph:{},vt:{},kh:{},dt:{},dp:{},mcd:{},ct:{},kx:{},pgh:{},loaded:{tb:false,cp:false,ph:false,vt:false,kh:false,dt:false,dp:false,mcd:false,ct:false,kx:false,pgh:false},editT:null,confirmDelT:null,forceT:false,db:null,user:null,canWrite:true,me:null,names:{},editing:null,confirmDel:null};
+const S={raw:{},isAdmin:false,trashTb:{},trashCp:{},trashVt:{},trashKh:{},tb:{},cp:{},ph:{},vt:{},kh:{},dt:{},dp:{},mcd:{},ct:{},kx:{},pgh:{},congtrinh:{},dnlt:{},dnltdong:{},loaded:{tb:false,cp:false,ph:false,vt:false,kh:false,dt:false,dp:false,mcd:false,ct:false,kx:false,pgh:false,congtrinh:false,dnlt:false,dnltdong:false},editT:null,confirmDelT:null,forceT:false,db:null,user:null,canWrite:true,me:null,names:{},editing:null,confirmDel:null};
 let FPGH='';
 const $=id=>document.getElementById(id);
 const fmt=n=>(Number(n)||0).toLocaleString('vi-VN');
@@ -685,7 +734,7 @@ function render(){
   const ns=nhomStats(); let tg=0,tn=0;
   $('nhomBody').innerHTML=ns.length?ns.map(([k,v])=>{tg+=v.g;tn+=v.n;const w=v.g?v.n*100/v.g:0;return '<tr><td>'+esc(k)+'</td><td class="n">'+fmt(v.g)+'</td><td class="n">'+fmt(v.n)+'</td><td class="n '+(v.g-v.n>0?'rest-pos':'rest-zero')+'">'+fmt(v.g-v.n)+'</td><td><div class="mini"><div class="bar"><i style="width:'+w+'%"></i></div><span class="hint">'+pct(v.n,v.g).toLocaleString('vi-VN')+'%</span></div></td></tr>'}).join('')+
     '<tr class="sum"><td>Tổng cộng</td><td class="n">'+fmt(tg)+'</td><td class="n">'+fmt(tn)+'</td><td class="n">'+fmt(tg-tn)+'</td><td></td></tr>':'<tr><td colspan="5" class="empty">Chưa có dòng cấp phát.</td></tr>';
-  renderShortcuts(); renderCp(); renderLog(); renderDm(); renderFormSelects(); IMP_TN.render(); IMP_TR.render(); renderTra(); mRender('tn'); mRender('tra'); renderCtTn(); renderDmX('tn'); renderDmX('tra'); renderDp(); renderCho(); renderPgh();
+  renderShortcuts(); renderCp(); renderLog(); renderDm(); renderFormSelects(); IMP_TN.render(); IMP_TR.render(); renderTra(); mRender('tn'); mRender('tra'); renderCtTn(); renderDmX('tn'); renderDmX('tra'); renderDp(); renderCho(); renderPgh(); renderKD();
 }
 const IC={tr:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>',np:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-3"/><rect x="9" y="2.5" width="6" height="3.5" rx="1"/><path d="M12 11v6M9 14h6"/></svg>',nk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',cp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>'};
 function renderShortcuts(){
@@ -781,15 +830,15 @@ async function resolveNames(){
 }
 
 /* ---------- views ---------- */
-const VIEWS=['tong-quan','nhap-phieu','cap-phat','nhat-ky','danh-muc','tra-tong-quan','tra-ghi','tra-chi-tiet','tra-nhat-ky','tra-danh-muc','danh-phap','nguoi-dung'];
+const VIEWS=['tong-quan','nhap-phieu','cap-phat','nhat-ky','danh-muc','tra-tong-quan','tra-ghi','tra-chi-tiet','tra-nhat-ky','tra-danh-muc','kiem-dinh','danh-phap','nguoi-dung'];
 function route(){
   const h=(location.hash||'').slice(1); const v=VIEWS.includes(h)?h:'tong-quan';
   VIEWS.forEach(x=>{$('v-'+x).hidden=x!==v});
   document.querySelectorAll('a[data-v]').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  const md=(v==='danh-phap'||v==='nguoi-dung')?(window.__md||'tn'):v.startsWith('tra-')?'tra':'tn';window.__md=md;
+  const md=(v==='danh-phap'||v==='nguoi-dung')?(window.__md||'tn'):v.startsWith('tra-')?'tra':v==='kiem-dinh'?'kd':'tn';window.__md=md;
   document.querySelectorAll('a[data-m]').forEach(a=>{a.hidden=a.dataset.m!==md});
   document.querySelectorAll('.mode a').forEach(a=>a.setAttribute('aria-current',a.dataset.mode===md?'true':'false'));
-  $('h1Title').innerHTML=md==='tra'?'Chuyển trả <em>công tơ</em>':'Tiếp nhận <em>công tơ</em>';
+  $('h1Title').innerHTML=md==='tra'?'Chuyển trả <em>công tơ</em>':md==='kd'?'Kiểm định · <em>lập trình</em>':'Tiếp nhận <em>công tơ</em>';
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
@@ -2025,6 +2074,229 @@ $('pghBody').addEventListener('click',async e=>{
     renderPgh();return}
   const id=e.target.dataset.pgdel;if(!id)return;if(!confirm('Xóa phiếu giao hàng '+(S.pgh[id]?S.pgh[id].so:'')+'?'))return;S.db.doc('phieugiaohang/'+id).delete().catch(()=>{})});
 
+/* ================= KIỂM ĐỊNH - LẬP TRÌNH ĐIỆN KẾ ================= */
+/* Luồng độc lập: Danh mục công trình/phương án (congtrinh) + Đề nghị lập trình/kiểm định (dnlt, mỗi văn
+   bản PDF 1 dòng) + dòng vật tư (dnltdong) theo dõi 3 mốc: đề nghị (từ PDF) → đã nhận lại từ TNĐL → đã
+   cấp phát cho công trình. Công trình/phương án khi đọc từ PDF chỉ là GỢI Ý (đoạn "Căn cứ..." không phải
+   ô dữ liệu rõ ràng), luôn để người dùng xác nhận/sửa trước khi lưu. */
+function ctSorted(){return Object.values(S.congtrinh||{}).sort((a,b)=>(b.ngay||'').localeCompare(a.ngay||'')||(b.createdAt||'').localeCompare(a.createdAt||''))}
+function dnltLinesOf(hId){return Object.values(S.dnltdong||{}).filter(d=>d.dnlt===hId).sort((a,b)=>(a.stt||0)-(b.stt||0))}
+function dnltSorted(){return Object.values(S.dnlt||{}).sort((a,b)=>(b.ngay||'').localeCompare(a.ngay||'')||(b.createdAt||'').localeCompare(a.createdAt||''))}
+function dnltLineStat(d){const sld=Number(d.slDeNghi)||0,sln=Number(d.slNhan)||0,slc=Number(d.slCapPhat)||0;return {sld,sln,slc,conNhan:Math.max(sld-sln,0),conCap:Math.max(sln-slc,0)}}
+function dnltStatsOf(hId){let sld=0,sln=0,slc=0;dnltLinesOf(hId).forEach(d=>{const s=dnltLineStat(d);sld+=s.sld;sln+=s.sln;slc+=s.slc});return {sld,sln,slc,conNhan:Math.max(sld-sln,0),conCap:Math.max(sln-slc,0)}}
+function ctStatsOf(ctId){let sld=0,sln=0,slc=0;Object.values(S.dnlt||{}).filter(h=>h.congTrinhId===ctId).forEach(h=>{const s=dnltStatsOf(h.id);sld+=s.sld;sln+=s.sln;slc+=s.slc});return {sld,sln,slc,conNhan:Math.max(sld-sln,0),conCap:Math.max(sln-slc,0)}}
+function dnltLineStatus(s){if(s.sld<=0)return {k:'none',t:'—'};if(s.sln<=0)return {k:'none',t:'Chưa nhận'};if(s.sln<s.sld)return {k:'soon',t:'Nhận 1 phần'};return {k:'done',t:'Đã nhận đủ'}}
+function dnltCapStatus(s){if(s.sln<=0)return {k:'none',t:'—'};if(s.slc<=0)return {k:'none',t:'Chưa cấp phát'};if(s.slc<s.sln)return {k:'soon',t:'Cấp 1 phần'};return {k:'done',t:'Đã cấp đủ'}}
+
+/* Đọc PDF "Đề nghị lập trình/kiểm định điện kế": số, ngày văn bản, kính gửi, về việc, bảng vật tư,
+   và GỢI Ý công trình/phương án từ cụm "(Số: .../... ngày dd/mm/yyyy)" thường nằm cuối câu "Căn cứ..." */
+async function dnltExtract(file){
+  const lib=await ensurePdf();
+  const doc=await lib.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false,disableFontFace:true,verbosity:0}).promise;
+  let full='';
+  for(let p=1;p<=Math.min(doc.numPages,10);p++){
+    const pg=await doc.getPage(p);const tc=await pg.getTextContent();
+    const rows={};
+    tc.items.forEach(it=>{if(!it.str||!it.str.trim())return;const y=Math.round(it.transform[5]/2)*2;(rows[y]=rows[y]||[]).push(it)});
+    const ys=Object.keys(rows).map(Number).sort((a,b)=>b-a);
+    full+=ys.map(y=>rows[y].sort((a,b)=>a.transform[4]-b.transform[4]).map(i=>i.str).join(' ')).join('\n')+'\n';
+  }
+  const norm=full.replace(/[ \t]+/g,' ');
+  const g=re=>{const m=norm.match(re);return m?m[1].trim():''};
+  const so=g(/Số:\s*([0-9]+\/[A-ZĐ0-9\-]+)/);
+  const dM=norm.match(/ng[àa]y\s+(\d{1,2})\s+th[áa]ng\s+(\d{1,2})\s+n[ăa]m\s+(\d{4})/i);
+  const ngay=dM?dM[3]+'-'+dM[2].padStart(2,'0')+'-'+dM[1].padStart(2,'0'):'';
+  const kinhGui=g(/Kính gửi:\s*(.+)/);
+  const veViec=g(/Về việc\s*:?\s*(.+?)\.?\s*(?:\n|$)/i);
+  let congTrinh=null;
+  const ctRe=/\(\s*S[ốo]\s*:?\s*([0-9]+\/[A-ZĐ0-9\-\/]+)\s+ng[àa]y\s+(\d{1,2})\/(\d{1,2})\/(\d{4})\s*\)/i;
+  const ctM=norm.match(ctRe);
+  if(ctM){
+    const ctSo=ctM[1],ctNgay=ctM[4]+'-'+ctM[3].padStart(2,'0')+'-'+ctM[2].padStart(2,'0');
+    const idx=norm.indexOf(ctM[0]);const before=norm.slice(0,idx);const senStart=before.lastIndexOf('Căn cứ');
+    let ten=senStart>=0?before.slice(senStart,idx):'';
+    ten=ten.replace(/\s+/g,' ').replace(/^Căn cứ\s*(vào)?\s*/i,'').replace(/[;:.\s]+$/,'').trim();
+    congTrinh={so:ctSo,ngay:ctNgay,ten};
+  }
+  const items=[];
+  const tableRe=/(\d{1,2})\.\s*([\s\S]*?)\s+(Cái|Bộ|Cuộn|Kg|M|Bình|Hộp|Chiếc)\s+([\d.,]+)\s+([^\n]*?)(?=\n?\d{1,2}\.\s|\nTrân trọng|\nCộng|$)/g;
+  let mm;
+  while((mm=tableRe.exec(norm))){
+    const ten=mm[2].replace(/\s+/g,' ').trim();
+    if(!ten||/^(Tên|Danh pháp)/i.test(ten)) continue;
+    items.push({stt:Number(mm[1]),ten,danhPhap:'',dvt:mm[3],sl:pgParseVN(mm[4]),ghi:mm[5].replace(/\s+/g,' ').trim()});
+  }
+  return {file:file.name,so,ngay,kinhGui,veViec,congTrinh,items};
+}
+
+/* ---- Danh mục công trình/phương án ---- */
+function renderCt(){
+  const body=$('ctBody');if(!body)return;
+  const list=ctSorted();
+  body.innerHTML=list.length?list.map(c=>{const s=ctStatsOf(c.id);
+    return '<tr><td>'+esc(c.ten)+(c.ghiChu?'<div class="det">'+esc(c.ghiChu)+'</div>':'')+'</td><td class="code">'+esc(c.soVb||'')+'</td><td>'+dmy(c.ngay)+'</td><td class="n">'+fmt(s.sld)+'</td><td class="n">'+fmt(s.sln)+'</td><td class="n">'+fmt(s.slc)+'</td>'+
+      '<td style="white-space:nowrap">'+(S.canWrite?'<button class="small danger" data-ctdel="'+esc(c.id)+'">Xóa</button>':'')+'</td></tr>'}).join(''):'<tr><td colspan="7" class="empty">Chưa có công trình/phương án nào.</td></tr>';
+}
+const fCtNew=$('fCtNew');
+if(fCtNew) fCtNew.addEventListener('submit',async e=>{e.preventDefault();hideMsg('ctMsg');
+  const ten=$('ctTen').value.trim(),soVb=$('ctSoVb').value.trim(),ngay=$('ctNgay').value,ghi=$('ctGhi').value.trim();
+  if(!ten) return showMsg('ctMsg','err','Nhập tên công trình/phương án.');
+  if(!S.db) return showMsg('ctMsg','err','Chưa kết nối được dữ liệu dùng chung.');
+  try{await S.db.collection('congtrinh').add({ten,soVb,ngay,ghiChu:ghi,createdAt:new Date().toISOString(),by:S.me||null});
+    showMsg('ctMsg','ok','Đã thêm công trình/phương án.');e.target.reset()}
+  catch(err){showMsg('ctMsg','err','Chưa lưu được ('+(err&&err.code||err)+').')}
+});
+const ctBodyEl=$('ctBody');
+if(ctBodyEl) ctBodyEl.addEventListener('click',e=>{const id=e.target.dataset.ctdel;if(!id)return;
+  const inUse=Object.values(S.dnlt||{}).some(h=>h.congTrinhId===id);
+  if(inUse){alert('Công trình này đang có đề nghị liên kết, không xóa được. Xóa các đề nghị liên quan trước.');return}
+  if(!confirm('Xóa công trình/phương án "'+(S.congtrinh[id]?S.congtrinh[id].ten:'')+'"?'))return;
+  S.db.doc('congtrinh/'+id).delete().catch(()=>{});
+});
+
+/* ---- Nhập đề nghị lập trình/kiểm định từ PDF ---- */
+const DNQ=[];let dnSeq=0;
+function dnRowsHtml(q){
+  const ctOpts=ctSorted().map(c=>'<option value="'+esc(c.id)+'"'+(c.id===q.congTrinhId?' selected':'')+'>'+esc(c.ten)+(c.soVb?' ('+esc(c.soVb)+')':'')+'</option>').join('');
+  return '<div class="pdfcard" data-q="'+q.id+'"><div class="impsum"><b>'+esc(q.file)+'</b>'+(q.items.length?'':'<span class="pill s-late">Không đọc được bảng vật tư, kiểm tra tay</span>')+'</div>'+
+    '<div class="entry" style="margin-top:10px">'+
+    '<label>Số công văn<input data-f="so" value="'+esc(q.so)+'"></label>'+
+    '<label>Ngày văn bản<input type="date" data-f="ngay" value="'+esc(q.ngay)+'"></label>'+
+    '<label class="full">Kính gửi<input data-f="kinhGui" value="'+esc(q.kinhGui)+'"></label>'+
+    '<label class="full">Về việc<input data-f="veViec" value="'+esc(q.veViec)+'"></label>'+
+    '<label class="full">Chọn công trình/phương án đã có<select data-f="congTrinhId"><option value="">— Không chọn, dùng ô bên dưới —</option>'+ctOpts+'</select></label>'+
+    '<div class="full nlbox"><p class="hint" style="margin:0">Hoặc tạo công trình/phương án mới (bỏ trống nếu đã chọn ở trên).'+(q.ctSuggest?' Gợi ý tự động đọc từ đoạn "Căn cứ..." trong văn bản — kiểm tra kỹ, có thể đọc sai.':'')+'</p>'+
+      '<label>Tên công trình/phương án<input data-f="newCtTen" value="'+esc(q.newCt.ten||'')+'"></label>'+
+      '<label>Số văn bản công trình<input data-f="newCtSo" value="'+esc(q.newCt.so||'')+'"></label>'+
+      '<label>Ngày văn bản công trình<input type="date" data-f="newCtNgay" value="'+esc(q.newCt.ngay||'')+'"></label></div>'+
+    '</div>'+
+    (q.items.length?'<div class="tablewrap" style="margin-top:10px"><table><thead><tr><th>Tên và quy cách vật tư</th><th>Danh pháp</th><th>ĐVT</th><th class="n">SL đề nghị</th><th>Ghi chú</th><th></th></tr></thead><tbody>'+
+      q.items.map((it,ri)=>'<tr data-ri="'+ri+'"><td><input data-f="ten" value="'+esc(it.ten)+'"></td><td><input data-f="danhPhap" value="'+esc(it.danhPhap||'')+'" style="width:120px"></td><td><input data-f="dvt" value="'+esc(it.dvt||'')+'" style="width:70px"></td><td class="n"><input type="number" data-f="sl" value="'+(it.sl==null?'':esc(it.sl))+'" style="width:80px"></td><td><input data-f="ghi" value="'+esc(it.ghi||'')+'"></td><td><button type="button" class="small danger" data-act="dropItem">Bỏ</button></td></tr>').join('')+
+      '</tbody></table></div>':'')+
+    '<div class="row" style="margin-top:10px"><button class="primary" type="button" data-act="save"'+(q.so&&q.ngay&&q.items.length?'':' disabled')+'>Lưu đề nghị</button><button type="button" data-act="drop">Bỏ file này</button></div></div>';
+}
+function dnRender(){const out=$('dnOut');if(!out)return;out.innerHTML=DNQ.map(dnRowsHtml).join('')}
+async function dnLoad(files){hideMsg('dnMsg');const fs=[...files||[]].filter(f=>/\.pdf$/i.test(f.name)||f.type==='application/pdf');
+  if(!fs.length) return showMsg('dnMsg','err','Chọn file PDF đề nghị lập trình/kiểm định.');
+  showMsg('dnMsg','info','Đang đọc '+fs.length+' file PDF…');let ok=0,bad=[];
+  for(const f of fs){try{if(f.size>20*1024*1024)throw new Error('big');const r=await dnltExtract(f);
+      if(!r.items.length){bad.push(f.name+' (không thấy bảng vật tư)');continue}
+      DNQ.push({id:'d'+(++dnSeq),file:f.name,so:r.so,ngay:r.ngay,kinhGui:r.kinhGui,veViec:r.veViec,congTrinhId:'',
+        newCt:{ten:r.congTrinh?r.congTrinh.ten:'',so:r.congTrinh?r.congTrinh.so:'',ngay:r.congTrinh?r.congTrinh.ngay:''},
+        ctSuggest:r.congTrinh,items:r.items});ok++}
+    catch(e){bad.push(f.name+(e&&e.message==='script'?' (chưa tải được bộ đọc PDF, kiểm tra mạng)':e&&e.message==='big'?' (lớn hơn 20 MB)':' (không đọc được, có thể là bản scan ảnh)'))}}
+  if(bad.length) showMsg('dnMsg','err','Chưa đọc được: '+bad.join('; ')); else showMsg('dnMsg','ok','Đã đọc '+ok+' văn bản đề nghị. Kiểm tra kỹ công trình/phương án và số lượng rồi bấm Lưu.');
+  dnRender();
+}
+async function dnSave(q){
+  if(!S.db)return;
+  if(!q.so||!q.ngay) return showMsg('dnMsg','err','Thiếu số hoặc ngày văn bản của: '+q.file);
+  if(!q.items.length) return showMsg('dnMsg','err','Chưa có dòng vật tư nào trong: '+q.file);
+  try{
+    let congTrinhId=q.congTrinhId;
+    if(!congTrinhId){
+      if(!q.newCt.ten.trim()) return showMsg('dnMsg','err','Chọn công trình/phương án có sẵn hoặc nhập tên công trình mới cho: '+q.file);
+      const ref=await S.db.collection('congtrinh').add({ten:q.newCt.ten.trim(),soVb:(q.newCt.so||'').trim(),ngay:q.newCt.ngay||'',createdAt:new Date().toISOString(),by:S.me||null});
+      congTrinhId=ref.id;
+    }
+    const hRef=await S.db.collection('dnlt').add({so:q.so,ngay:q.ngay,kinhGui:q.kinhGui||'',veViec:q.veViec||'',congTrinhId,file:q.file,createdAt:new Date().toISOString(),by:S.me||null});
+    const batch=S.db.batch();
+    q.items.forEach((it,i)=>{const lRef=S.db.collection('dnltdong').doc();batch.set(lRef,{dnlt:hRef.id,stt:it.stt||(i+1),ten:it.ten,danhPhap:it.danhPhap||'',dvt:it.dvt||'',slDeNghi:Number(it.sl)||0,ghiChu:it.ghi||'',slNhan:0,ngayNhan:'',slCapPhat:0,ngayCapPhat:'',congTrinhId});});
+    await batch.commit();
+    DNQ.splice(DNQ.indexOf(q),1);dnRender();
+    showMsg('dnMsg','ok','Đã lưu đề nghị '+q.so+' ('+q.items.length+' dòng vật tư). Xem ở bảng "Danh sách đề nghị đang theo dõi" bên dưới.');
+  }catch(err){showMsg('dnMsg','err','Lưu lỗi: '+(err&&err.code||err))}
+}
+const dnFileEl=$('dnFile');
+if(dnFileEl){
+  dnFileEl.addEventListener('change',e=>{const f=e.target.files;dnLoad(f).then(()=>{e.target.value=''})});
+  const dz=$('dnDrop');
+  ['dragenter','dragover'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add('over')}));
+  ['dragleave','drop'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.remove('over')}));dz.addEventListener('drop',e=>dnLoad(e.dataTransfer&&e.dataTransfer.files));
+  $('dnOut').addEventListener('change',e=>{
+    const card=e.target.closest('.pdfcard');if(!card)return;const q=DNQ.find(x=>x.id===card.dataset.q);if(!q)return;
+    const tr=e.target.closest('tr[data-ri]');
+    if(tr){const it=q.items[Number(tr.dataset.ri)];if(!it)return;const f=e.target.dataset.f;
+      if(f==='sl')it.sl=pgParseVN(e.target.value);else it[f]=e.target.value;
+      dnRender();return}
+    const f=e.target.dataset.f;if(!f)return;
+    if(f==='congTrinhId')q.congTrinhId=e.target.value;
+    else if(f==='newCtTen')q.newCt.ten=e.target.value;
+    else if(f==='newCtSo')q.newCt.so=e.target.value;
+    else if(f==='newCtNgay')q.newCt.ngay=e.target.value;
+    else q[f]=e.target.value;
+    dnRender();
+  });
+  $('dnOut').addEventListener('click',async e=>{
+    const card=e.target.closest('.pdfcard');if(!card)return;const q=DNQ.find(x=>x.id===card.dataset.q);if(!q)return;
+    const b=e.target.closest('button[data-act]');if(!b)return;
+    if(b.dataset.act==='drop'){DNQ.splice(DNQ.indexOf(q),1);dnRender();return}
+    if(b.dataset.act==='dropItem'){const tr=e.target.closest('tr[data-ri]');if(!tr)return;q.items.splice(Number(tr.dataset.ri),1);dnRender();return}
+    if(b.dataset.act==='save'){await dnSave(q);return}
+  });
+}
+
+/* ---- Danh sách đề nghị đang theo dõi (3 mốc) ---- */
+const DNE={edit:null,msg:''};
+function dnltLineRow(d){
+  const s=dnltLineStat(d);const ed=DNE.edit===d.id;
+  if(ed) return '<tr class="msel" data-dl="'+esc(d.id)+'"><td>'+esc(d.ten)+'</td><td class="code">'+esc(d.danhPhap||'')+'</td><td>'+esc(d.dvt||'')+'</td><td class="n">'+fmt(s.sld)+'</td>'+
+    '<td class="n"><input type="number" min="0" data-e="slNhan" value="'+esc(d.slNhan||0)+'" style="width:80px"><input type="date" data-e="ngayNhan" value="'+esc(d.ngayNhan||'')+'" style="width:140px;margin-top:4px"></td>'+
+    '<td class="n"><input type="number" min="0" data-e="slCapPhat" value="'+esc(d.slCapPhat||0)+'" style="width:80px"><input type="date" data-e="ngayCapPhat" value="'+esc(d.ngayCapPhat||'')+'" style="width:140px;margin-top:4px"></td>'+
+    '<td></td><td style="white-space:nowrap"><button class="small primary" data-x="dlsave">Lưu</button> <button class="small" data-x="dlcancel">Hủy</button></td></tr>'+
+    (DNE.msg?'<tr><td colspan="8"><div class="msg err">'+esc(DNE.msg)+'</div></td></tr>':'');
+  const st1=dnltLineStatus(s),st2=dnltCapStatus(s);
+  return '<tr data-dl="'+esc(d.id)+'"><td>'+esc(d.ten)+'</td><td class="code">'+esc(d.danhPhap||'')+'</td><td>'+esc(d.dvt||'')+'</td><td class="n">'+fmt(s.sld)+'</td>'+
+    '<td class="n">'+fmt(s.sln)+(d.ngayNhan?'<div class="det">'+dmy(d.ngayNhan)+'</div>':'')+'</td>'+
+    '<td class="n">'+fmt(s.slc)+(d.ngayCapPhat?'<div class="det">'+dmy(d.ngayCapPhat)+'</div>':'')+'</td>'+
+    '<td>'+pill(st1)+' '+pill(st2)+'</td>'+
+    '<td style="white-space:nowrap">'+(S.canWrite?'<button class="small" data-x="dledit">Cập nhật</button>':'')+'</td></tr>';
+}
+function dnltHeaderRow(h){
+  const ct=S.congtrinh[h.congTrinhId];const lines=dnltLinesOf(h.id);const s=dnltStatsOf(h.id);
+  const st1=dnltLineStatus(s),st2=dnltCapStatus(s);
+  return '<tr><td class="code">'+esc(h.so)+'</td><td>'+dmy(h.ngay)+'</td><td>'+(ct?esc(ct.ten)+(ct.soVb?'<div class="det">'+esc(ct.soVb)+'</div>':''):'<span class="rest-pos">Chưa gắn công trình</span>')+'</td>'+
+    '<td class="n">'+fmt(s.sld)+'</td><td class="n">'+fmt(s.sln)+'</td><td class="n">'+fmt(s.slc)+'</td><td>'+pill(st1)+'</td><td>'+pill(st2)+'</td>'+
+    '<td style="white-space:nowrap">'+(S.canWrite?'<button class="small danger" data-dndel="'+esc(h.id)+'">Xóa</button>':'')+'</td></tr>'+
+    '<tr class="dmlines"><td colspan="9"><details class="lines"><summary>'+lines.length+' dòng vật tư</summary>'+
+    '<div class="tablewrap" style="margin-top:6px"><table><thead><tr><th>Tên và quy cách</th><th>Danh pháp</th><th>ĐVT</th><th class="n">SL đề nghị</th><th class="n">Đã nhận</th><th class="n">Đã cấp phát</th><th>Trạng thái</th><th></th></tr></thead><tbody>'+
+    lines.map(dnltLineRow).join('')+'</tbody></table></div></details></td></tr>';
+}
+function renderDnlt(){const body=$('dnltBody');if(!body)return;const list=dnltSorted();
+  body.innerHTML=list.length?list.map(dnltHeaderRow).join(''):'<tr><td colspan="9" class="empty">Chưa có đề nghị kiểm định/lập trình nào.</td></tr>';
+}
+const dnltBodyEl=$('dnltBody');
+if(dnltBodyEl) dnltBodyEl.addEventListener('click',async e=>{
+  const b=e.target.closest('button[data-x]');
+  if(b){const tr=b.closest('tr[data-dl]');const id=tr&&tr.dataset.dl;
+    if(b.dataset.x==='dledit'){DNE.edit=id;DNE.msg='';renderDnlt();return}
+    if(b.dataset.x==='dlcancel'){DNE.edit=null;DNE.msg='';renderDnlt();return}
+    if(b.dataset.x==='dlsave'){
+      const d=S.dnltdong[id];if(!d)return;
+      const slNhan=parseInt(tr.querySelector('[data-e=slNhan]').value,10)||0;
+      const ngayNhan=tr.querySelector('[data-e=ngayNhan]').value||'';
+      const slCapPhat=parseInt(tr.querySelector('[data-e=slCapPhat]').value,10)||0;
+      const ngayCapPhat=tr.querySelector('[data-e=ngayCapPhat]').value||'';
+      const sld=Number(d.slDeNghi)||0;
+      if(slNhan>sld){DNE.msg='Số lượng đã nhận ('+slNhan+') vượt số đề nghị ('+sld+').';renderDnlt();return}
+      if(slCapPhat>slNhan){DNE.msg='Số lượng đã cấp phát ('+slCapPhat+') vượt số đã nhận ('+slNhan+').';renderDnlt();return}
+      try{await S.db.doc('dnltdong/'+id).set({slNhan,ngayNhan,slCapPhat,ngayCapPhat},{merge:true});DNE.edit=null;DNE.msg='';renderDnlt()}
+      catch(err){DNE.msg='Lưu lỗi: '+(err&&err.code||err);renderDnlt()}
+      return;
+    }
+    return;
+  }
+  const delId=e.target.dataset.dndel;if(!delId)return;
+  if(!confirm('Xóa đề nghị '+(S.dnlt[delId]?S.dnlt[delId].so:'')+' và toàn bộ dòng vật tư?'))return;
+  try{const lines=dnltLinesOf(delId);const batch=S.db.batch();lines.forEach(d=>batch.delete(S.db.doc('dnltdong/'+d.id)));batch.delete(S.db.doc('dnlt/'+delId));await batch.commit()}catch(err){}
+});
+function renderKD(){
+  let SLD=0,SLN=0,SLC=0;
+  Object.values(S.dnlt||{}).forEach(h=>{const s=dnltStatsOf(h.id);SLD+=s.sld;SLN+=s.sln;SLC+=s.slc});
+  if($('kdGiao')){$('kdGiao').innerHTML=fmt(SLD)+' <small>cái</small>';$('kdNhan').innerHTML=fmt(SLN)+' <small>cái</small>';$('kdCapPhat').innerHTML=fmt(SLC)+' <small>cái</small>';$('kdConNhan').innerHTML=fmt(Math.max(SLD-SLN,0))+' <small>cái</small>'}
+  renderCt();renderDnlt();dnRender();
+}
+
 /* ---- GHI NHIỀU DÒNG MỘT LẦN ---- */
 const MS={tn:{on:false,tb:'',sel:{},sl:{},pxk:{},pnk:{},seri:{},force:false,sig:''},tra:{on:false,tb:'',sel:{},sl:{},pxk:{},pnk:{},sig:''}};
 const MCFG={
@@ -2370,7 +2642,7 @@ function recompute(){const R=S.raw;const act=o=>!o.xoa;
     return [t,l,tt,lt]};
   if('tb' in R||'cp' in R){const [t,l,tt,lt]=pick('tb','cp');S.tb=t;S.cp=l;S.trashTb=tt;S.trashCp=lt}
   if('vt' in R||'kh' in R){const [t,l,tt,lt]=pick('vt','kh');S.vt=t;S.kh=l;S.trashVt=tt;S.trashKh=lt}
-  ['ph','dt','dp','mcd','ct','kx','pgh'].forEach(k=>{if(k in R)S[k]=R[k]});
+  ['ph','dt','dp','mcd','ct','kx','pgh','congtrinh','dnlt','dnltdong'].forEach(k=>{if(k in R)S[k]=R[k]});
 }
 const FL={tn:{T:'tb',L:'cp',tcol:'thongbao',lcol:'capphat',plan:'serikhn',body:'tbBody',trash:'trashTn',word:'phiếu nhận',refs:id=>phOf(id),done:id=>nhanOf(id),lines:id=>cpOf(id),stats:id=>tbStats(id),sorted:()=>tbSorted(),hanAttr:'data-han',doneW:'đã nhận',slW:'giao'},
   tra:{T:'vt',L:'kh',tcol:'vbtra',lcol:'kehoachtra',plan:'serikh',body:'tVbBody',trash:'trashTra',word:'đợt trả',refs:id=>dtOf(id),done:id=>traOf(id),lines:id=>khOf(id),stats:id=>vtStats(id),sorted:()=>vtSorted(),hanAttr:'data-vhan',doneW:'đã trả',slW:'phải trả'}};
@@ -2804,7 +3076,7 @@ function banner(kind,text){const b=$('banner');b.hidden=false;b.className='msg '
   const done=()=>{if(Object.values(S.loaded).every(Boolean)){clearTimeout(timer);$('banner').hidden=true;setSync('Đã đồng bộ')}};
   const sub=(col,key)=>db.collection(col).onSnapshot(snap=>{const m={};snap.docs.forEach(d=>{m[d.id]={...d.data(),id:d.id}});S.raw[key]=m;recompute();if(!snap.metadata.fromCache)S.loaded[key]=true;done();render();if(key==='ph'||key==='dt')resolveNames()},
     e=>{clearTimeout(timer);setSync('Lỗi kết nối');banner('err','Mất kết nối dữ liệu ('+(e&&e.code||'lỗi')+'). Tải lại trang để kết nối lại.')});
-  sub('thongbao','tb'); sub('capphat','cp'); sub('phieu','ph'); sub('vbtra','vt'); sub('kehoachtra','kh'); sub('dottra','dt'); sub('danhphap','dp'); sub('macandoi','mcd'); sub('chotb','ct'); sub('khxoa','kx'); sub('phieugiaohang','pgh');
+  sub('thongbao','tb'); sub('capphat','cp'); sub('phieu','ph'); sub('vbtra','vt'); sub('kehoachtra','kh'); sub('dottra','dt'); sub('danhphap','dp'); sub('macandoi','mcd'); sub('chotb','ct'); sub('khxoa','kx'); sub('phieugiaohang','pgh'); sub('congtrinh','congtrinh'); sub('dnlt','dnlt'); sub('dnltdong','dnltdong');
 })();
 })();
 </script>
