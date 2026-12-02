@@ -475,7 +475,7 @@ input[type=checkbox]{width:18px;height:18px;padding:0;accent-color:var(--accent)
     </div>
     <div class="panel">
       <div class="sec-head"><h2>Nhập đề nghị lập trình/kiểm định từ PDF</h2></div>
-      <p class="hint">Thả file PDF "Đề nghị lập trình/kiểm định điện kế" gửi Công ty Thí nghiệm Điện lực. Trang tự đọc số, ngày văn bản, kính gửi và bảng vật tư. Riêng Tên phương án và Tờ trình đề nghị của Đội chỉ là GỢI Ý đọc từ đoạn "Căn cứ…" trong văn bản (không phải ô dữ liệu rõ ràng, dễ đọc sai) — luôn kiểm tra kỹ rồi mới chọn phương án có sẵn hoặc nhập phương án mới trước khi lưu.</p>
+      <p class="hint">Thả file PDF "Đề nghị lập trình/kiểm định điện kế" gửi Công ty Thí nghiệm Điện lực. Trang tự đọc kính gửi và bảng vật tư. <b>Số công văn và Ngày văn bản luôn để trống</b> vì hai ô này trên văn bản gốc là dấu/ảnh ký số, phần mềm đọc chữ của PDF không thấy được — vui lòng xem trên văn bản rồi gõ tay. Riêng Tên phương án và Tờ trình đề nghị của Đội chỉ là GỢI Ý đọc từ đoạn "Căn cứ…" trong văn bản (không phải ô dữ liệu rõ ràng, dễ đọc sai) — luôn kiểm tra kỹ rồi mới chọn phương án có sẵn hoặc nhập phương án mới trước khi lưu.</p>
       <div class="dropzone" id="dnDrop" style="margin-top:12px">
         <span>Kéo thả file PDF đề nghị vào đây, hoặc</span>
         <label class="filebtn"><input type="file" id="dnFile" accept=".pdf,application/pdf" multiple><span>Chọn file PDF đề nghị</span></label>
@@ -2094,17 +2094,27 @@ async function dnltExtract(file){
   const lib=await ensurePdf();
   const doc=await lib.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false,disableFontFace:true,verbosity:0}).promise;
   let full='';
+  const allItems=[]; // {str,x,y} toàn bộ, dùng để đọc bảng vật tư theo tọa độ cột (bền hơn ghép theo dòng)
   for(let p=1;p<=Math.min(doc.numPages,10);p++){
     const pg=await doc.getPage(p);const tc=await pg.getTextContent();
     const rows={};
-    tc.items.forEach(it=>{if(!it.str||!it.str.trim())return;const y=Math.round(it.transform[5]/2)*2;(rows[y]=rows[y]||[]).push(it)});
+    tc.items.forEach(it=>{
+      if(!it.str||!it.str.trim())return;
+      const x=it.transform[4],y=it.transform[5];
+      allItems.push({str:it.str,x,y});
+      const ry=Math.round(y/2)*2;(rows[ry]=rows[ry]||[]).push(it);
+    });
     const ys=Object.keys(rows).map(Number).sort((a,b)=>b-a);
     full+=ys.map(y=>rows[y].sort((a,b)=>a.transform[4]-b.transform[4]).map(i=>i.str).join(' ')).join('\n')+'\n';
   }
   const norm=full.replace(/[ \t]+/g,' ');
-  const g=re=>{const m=norm.match(re);return m?m[1].trim():''};
-  const so=g(/Số:\s*([0-9]+\/[A-ZĐ0-9\-]+)/);
-  const dM=norm.match(/ng[àa]y\s+(\d{1,2})\s+th[áa]ng\s+(\d{1,2})\s+n[ăa]m\s+(\d{4})/i);
+  // "Số:"/"ngày...tháng...năm..." của CHÍNH văn bản này chỉ nằm ở đầu thư (trước "Kính gửi");
+  // nếu tìm trên toàn văn bản dễ bị nhầm sang số hiệu của công trình/phương án nêu trong phần "Căn cứ".
+  const headerEndIdx=norm.indexOf('Kính gửi');
+  const header=headerEndIdx>=0?norm.slice(0,headerEndIdx):norm;
+  const g=(re,text)=>{const m=(text===undefined?norm:text).match(re);return m?m[1].trim():''};
+  const so=g(/Số:\s*([0-9]+\/[A-ZĐ0-9\-]+)/,header);
+  const dM=header.match(/ng[àa]y\s+(\d{1,2})\s+th[áa]ng\s+(\d{1,2})\s+n[ăa]m\s+(\d{4})/i);
   const ngay=dM?dM[3]+'-'+dM[2].padStart(2,'0')+'-'+dM[1].padStart(2,'0'):'';
   const kinhGui=g(/Kính gửi:\s*(.+)/);
   const veViec=g(/Về việc\s*:?\s*(.+?)\.?\s*(?:\n|$)/i);
@@ -2121,13 +2131,78 @@ async function dnltExtract(file){
     if(ten) ten=ten.charAt(0).toUpperCase()+ten.slice(1);
     congTrinh={so:ctSo,ngay:ctNgay,ten};
   }
+  // ---- Bảng vật tư: đọc theo TỌA ĐỘ CỘT (x) thay vì ghép theo dòng (y) ----
+  // Lý do: trong các văn bản thực tế, một dòng vật tư (Stt) có thể bị tách thành
+  // nhiều "dòng pixel" khác nhau (ví dụ ô Tên vật tư xuống 2 dòng nhưng ĐVT/Số lượng
+  // lại không thẳng hàng với dòng nào) khiến cách ghép theo dòng cũ đọc sai/đọc trống.
+  // Cách mới: xác định vị trí x của từng cột từ chính dòng tiêu đề bảng, sau đó gán
+  // mỗi mẩu chữ vào cột gần nhất theo x, và vào dòng gần nhất (theo y) với số Stt.
   const items=[];
-  const tableRe=/(\d{1,2})\.\s*([\s\S]*?)\s+(Cái|Bộ|Cuộn|Kg|M|Bình|Hộp|Chiếc)\s+([\d.,]+)\s+([^\n]*?)(?=\n?\d{1,2}\.\s|\nTrân trọng|\nCộng|$)/g;
-  let mm;
-  while((mm=tableRe.exec(norm))){
-    const ten=mm[2].replace(/\s+/g,' ').trim();
-    if(!ten||/^(Tên|Danh pháp)/i.test(ten)) continue;
-    items.push({stt:Number(mm[1]),ten,danhPhap:'',dvt:mm[3],sl:pgParseVN(mm[4]),ghi:mm[5].replace(/\s+/g,' ').trim()});
+  const findHdr=(re)=>{
+    const cands=allItems.filter(it=>re.test(it.str.trim()));
+    if(!cands.length) return null;
+    return cands.reduce((a,b)=>a.x<b.x?a:b); // tiêu đề có thể xuống 2 dòng lệch x -> lấy mép trái (x nhỏ nhất) làm mốc cột
+  };
+  const hStt=findHdr(/^Stt$/i);
+  const hTen=findHdr(/Tên và|^vật tư$/i);
+  const hDp=findHdr(/Danh pháp/i);
+  const hDvt=findHdr(/^ĐVT$/i);
+  const hSl=findHdr(/^Số$|^Lượng$/i);
+  const hGhi=findHdr(/Ghi chú/i);
+  if(hStt&&hDvt&&hSl&&hGhi){
+    const cols=[
+      {key:'stt',x:hStt.x},
+      {key:'ten',x:hTen?hTen.x:hStt.x+30},
+      {key:'dp',x:hDp?hDp.x:null},
+      {key:'dvt',x:hDvt.x},
+      {key:'sl',x:hSl.x},
+      {key:'ghi',x:hGhi.x}
+    ].filter(c=>c.x!=null).sort((a,b)=>a.x-b.x);
+    // Gán theo cột có mốc x GẦN NHẤT (khoảng cách tuyệt đối), không dùng mốc giữa hai cột,
+    // vì các ô dữ liệu không luôn canh lề trái đúng như chữ tiêu đề (cột hẹp dễ lệch).
+    const colOf=(x)=>cols.reduce((best,c)=>Math.abs(x-c.x)<Math.abs(x-best.x)?c:best,cols[0]).key;
+    const headerBottomY=Math.min(...[hStt,hTen,hDp,hDvt,hSl,hGhi].filter(Boolean).map(h=>h.y));
+    const termItem=allItems.filter(it=>it.y<headerBottomY-0.5&&/Trân trọng|^Cộng\b/i.test(it.str.trim()))
+      .reduce((a,b)=>(!a||b.y>a.y?b:a),null);
+    const termY=termItem?termItem.y:-Infinity;
+    const bodyItems=allItems.filter(it=>it.y<headerBottomY-0.5&&it.y>termY+0.5);
+    const sttItems=bodyItems.filter(it=>colOf(it.x)==='stt'&&/^\d{1,2}\.?$/.test(it.str.trim()))
+      .sort((a,b)=>b.y-a.y);
+    sttItems.forEach(s=>{
+      const byCol={ten:[],dp:[],dvt:[],sl:[],ghi:[]};
+      bodyItems.forEach(it=>{
+        if(it===s)return;
+        const k=colOf(it.x);
+        if(k==='stt')return; // bỏ qua chữ số/ký tự rơi vào cột Stt của dòng khác
+        // gán vào Stt gần nhất theo y (bền với ô bị xuống dòng lệch baseline)
+        let nearest=sttItems[0],best=Infinity;
+        sttItems.forEach(cs=>{const d=Math.abs(it.y-cs.y);if(d<best){best=d;nearest=cs}});
+        if(nearest!==s)return;
+        if(byCol[k])byCol[k].push(it);
+      });
+      const joinCol=(arr)=>arr.sort((a,b)=>b.y-a.y||a.x-b.x).map(it=>it.str).join(' ').replace(/\s+/g,' ').trim();
+      const ten=joinCol(byCol.ten);
+      if(!ten)return;
+      items.push({
+        stt:Number(s.str.replace('.','')),
+        ten,
+        danhPhap:joinCol(byCol.dp),
+        dvt:joinCol(byCol.dvt),
+        sl:pgParseVN(joinCol(byCol.sl)),
+        ghi:joinCol(byCol.ghi)
+      });
+    });
+  }
+  if(!items.length){
+    // Dự phòng: nếu không nhận diện được tiêu đề cột (văn bản có bố cục khác), quay lại
+    // cách đọc theo dòng như trước để không mất hẳn khả năng đọc tự động.
+    const tableRe=/(\d{1,2})\.\s*([\s\S]*?)\s+(Cái|Bộ|Cuộn|Kg|M|Bình|Hộp|Chiếc)\s+([\d.,]+)\s*([^\n]*?)(?=\n?\d{1,2}\.\s|\nTrân trọng|\nCộng|$)/g;
+    let mm;
+    while((mm=tableRe.exec(norm))){
+      const ten=mm[2].replace(/\s+/g,' ').trim();
+      if(!ten||/^(Tên|Danh pháp)/i.test(ten)) continue;
+      items.push({stt:Number(mm[1]),ten,danhPhap:'',dvt:mm[3],sl:pgParseVN(mm[4]),ghi:mm[5].replace(/\s+/g,' ').trim()});
+    }
   }
   return {file:file.name,so,ngay,kinhGui,veViec,congTrinh,items};
 }
