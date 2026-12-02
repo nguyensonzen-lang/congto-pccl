@@ -459,15 +459,15 @@ input[type=checkbox]{width:18px;height:18px;padding:0;accent-color:var(--accent)
       <div class="sec-head"><h2>Danh mục công trình/phương án</h2></div>
       <p class="hint">Mỗi công trình/phương án gom các đợt đề nghị kiểm định/lập trình liên quan để theo dõi tổng thể.</p>
       <div class="tablewrap" style="margin-top:12px"><table>
-        <thead><tr><th>Tên công trình/phương án</th><th>Số văn bản</th><th>Ngày</th><th class="n">Đề nghị</th><th class="n">Đã nhận</th><th class="n">Đã cấp phát</th><th></th></tr></thead>
+        <thead><tr><th>Tên phương án</th><th>Tờ trình đề nghị của Đội</th><th>Ngày tờ trình</th><th class="n">Đề nghị</th><th class="n">Đã nhận</th><th class="n">Đã cấp phát</th><th></th></tr></thead>
         <tbody id="ctBody"></tbody></table></div>
     </div>
     <div class="panel">
       <h2>Thêm công trình/phương án mới</h2>
       <form class="entry" id="fCtNew" style="margin-top:12px" novalidate>
-        <label class="full">Tên công trình/phương án<input id="ctTen" placeholder="VD: Sửa chữa hoán chuyển xử lý quá tải, non tải trạm CC Trường Đua lô 1" required></label>
-        <label>Số văn bản liên quan<input id="ctSoVb" placeholder="VD: 2075/QLHTĐĐ"></label>
-        <label>Ngày văn bản<input type="date" id="ctNgay"></label>
+        <label class="full">Tên phương án<input id="ctTen" placeholder="VD: Sửa chữa hoán chuyển xử lý quá tải, non tải trạm CC Trường Đua lô 1 và CC lô C" required></label>
+        <label>Tờ trình đề nghị của Đội (số)<input id="ctSoVb" placeholder="VD: 2075/QLHTĐĐ"></label>
+        <label>Ngày tờ trình<input type="date" id="ctNgay"></label>
         <label class="full">Ghi chú<input id="ctGhi"></label>
         <div class="full" id="ctMsg" hidden></div>
         <div class="full"><button class="primary" type="submit">Thêm công trình</button></div>
@@ -475,7 +475,7 @@ input[type=checkbox]{width:18px;height:18px;padding:0;accent-color:var(--accent)
     </div>
     <div class="panel">
       <div class="sec-head"><h2>Nhập đề nghị lập trình/kiểm định từ PDF</h2></div>
-      <p class="hint">Thả file PDF "Đề nghị lập trình/kiểm định điện kế" gửi Công ty Thí nghiệm Điện lực. Trang tự đọc số, ngày văn bản, kính gửi và bảng vật tư. Riêng công trình/phương án chỉ là GỢI Ý đọc từ đoạn "Căn cứ…" trong văn bản (không phải ô dữ liệu rõ ràng, dễ đọc sai) — luôn kiểm tra kỹ rồi mới chọn công trình có sẵn hoặc nhập công trình mới trước khi lưu.</p>
+      <p class="hint">Thả file PDF "Đề nghị lập trình/kiểm định điện kế" gửi Công ty Thí nghiệm Điện lực. Trang tự đọc số, ngày văn bản, kính gửi và bảng vật tư. Riêng Tên phương án và Tờ trình đề nghị của Đội chỉ là GỢI Ý đọc từ đoạn "Căn cứ…" trong văn bản (không phải ô dữ liệu rõ ràng, dễ đọc sai) — luôn kiểm tra kỹ rồi mới chọn phương án có sẵn hoặc nhập phương án mới trước khi lưu.</p>
       <div class="dropzone" id="dnDrop" style="margin-top:12px">
         <span>Kéo thả file PDF đề nghị vào đây, hoặc</span>
         <label class="filebtn"><input type="file" id="dnFile" accept=".pdf,application/pdf" multiple><span>Chọn file PDF đề nghị</span></label>
@@ -2115,7 +2115,10 @@ async function dnltExtract(file){
     const ctSo=ctM[1],ctNgay=ctM[4]+'-'+ctM[3].padStart(2,'0')+'-'+ctM[2].padStart(2,'0');
     const idx=norm.indexOf(ctM[0]);const before=norm.slice(0,idx);const senStart=before.lastIndexOf('Căn cứ');
     let ten=senStart>=0?before.slice(senStart,idx):'';
-    ten=ten.replace(/\s+/g,' ').replace(/^Căn cứ\s*(vào)?\s*/i,'').replace(/[;:.\s]+$/,'').trim();
+    // Bỏ cụm dẫn nhập đầu câu ("Căn cứ vào công tác/việc…") rồi viết hoa chữ đầu, GIỮ NGUYÊN chính tả gốc
+    // của phần còn lại đúng như trong văn bản PDF (không tự sửa chính tả của Đội).
+    ten=ten.replace(/\s+/g,' ').replace(/^Căn cứ\s*(vào\s*)?(công tác\s*|việc\s*)?/i,'').replace(/[;:.\s]+$/,'').trim();
+    if(ten) ten=ten.charAt(0).toUpperCase()+ten.slice(1);
     congTrinh={so:ctSo,ngay:ctNgay,ten};
   }
   const items=[];
@@ -2165,10 +2168,10 @@ function dnRowsHtml(q){
     '<label class="full">Kính gửi<input data-f="kinhGui" value="'+esc(q.kinhGui)+'"></label>'+
     '<label class="full">Về việc<input data-f="veViec" value="'+esc(q.veViec)+'"></label>'+
     '<label class="full">Chọn công trình/phương án đã có<select data-f="congTrinhId"><option value="">— Không chọn, dùng ô bên dưới —</option>'+ctOpts+'</select></label>'+
-    '<div class="full nlbox"><p class="hint" style="margin:0">Hoặc tạo công trình/phương án mới (bỏ trống nếu đã chọn ở trên).'+(q.ctSuggest?' Gợi ý tự động đọc từ đoạn "Căn cứ..." trong văn bản — kiểm tra kỹ, có thể đọc sai.':'')+'</p>'+
-      '<label>Tên công trình/phương án<input data-f="newCtTen" value="'+esc(q.newCt.ten||'')+'"></label>'+
-      '<label>Số văn bản công trình<input data-f="newCtSo" value="'+esc(q.newCt.so||'')+'"></label>'+
-      '<label>Ngày văn bản công trình<input type="date" data-f="newCtNgay" value="'+esc(q.newCt.ngay||'')+'"></label></div>'+
+    '<div class="full nlbox"><p class="hint" style="margin:0">Hoặc tạo công trình/phương án mới (bỏ trống nếu đã chọn ở trên).'+(q.ctSuggest?' Tên phương án và Tờ trình đề nghị của Đội dưới đây là GỢI Ý tự động đọc từ đoạn "Căn cứ..." trong văn bản — kiểm tra kỹ, có thể đọc sai.':'')+'</p>'+
+      '<label>Tên phương án<input data-f="newCtTen" value="'+esc(q.newCt.ten||'')+'"></label>'+
+      '<label>Tờ trình đề nghị của Đội (số)<input data-f="newCtSo" value="'+esc(q.newCt.so||'')+'"></label>'+
+      '<label>Ngày tờ trình<input type="date" data-f="newCtNgay" value="'+esc(q.newCt.ngay||'')+'"></label></div>'+
     '</div>'+
     (q.items.length?'<div class="tablewrap" style="margin-top:10px"><table><thead><tr><th>Tên và quy cách vật tư</th><th>Danh pháp</th><th>ĐVT</th><th class="n">SL đề nghị</th><th>Ghi chú</th><th></th></tr></thead><tbody>'+
       q.items.map((it,ri)=>'<tr data-ri="'+ri+'"><td><input data-f="ten" value="'+esc(it.ten)+'"></td><td><input data-f="danhPhap" value="'+esc(it.danhPhap||'')+'" style="width:120px"></td><td><input data-f="dvt" value="'+esc(it.dvt||'')+'" style="width:70px"></td><td class="n"><input type="number" data-f="sl" value="'+(it.sl==null?'':esc(it.sl))+'" style="width:80px"></td><td><input data-f="ghi" value="'+esc(it.ghi||'')+'"></td><td><button type="button" class="small danger" data-act="dropItem">Bỏ</button></td></tr>').join('')+
