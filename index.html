@@ -240,6 +240,7 @@ input[type=checkbox]{width:18px;height:18px;padding:0;accent-color:var(--accent)
     <a data-m="tra" hidden href="#tra-nhat-ky" data-v="tra-nhat-ky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Nhật ký trả</span></a>
     <a data-m="tra" hidden href="#tra-danh-muc" data-v="tra-danh-muc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 11v5M9.5 13.5h5"/></svg><span>Văn bản giao trả</span></a>
     <a data-m="kd" hidden href="#kiem-dinh" data-v="kiem-dinh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 13a7.97 7.97 0 0 0 0-2l2-1.5-2-3.5-2.4 1a8 8 0 0 0-1.7-1L16 3h-4l-.3 2a8 8 0 0 0-1.7 1l-2.4-1-2 3.5L6.6 11a8 8 0 0 0 0 2l-2 1.5 2 3.5 2.4-1a8 8 0 0 0 1.7 1L9 21h4l.3-2a8 8 0 0 0 1.7-1l2.4 1 2-3.5-2-1.5z"/></svg><span>Kiểm định - Lập trình</span></a>
+    <a data-m="kd" hidden href="#nhan-cap-phat" data-v="nhan-cap-phat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7 12 3 4 7l8 4 8-4Z"/><path d="M4 7v10l8 4 8-4V7"/><path d="M12 11v10"/></svg><span>Nhận &amp; cấp phát</span></a>
   </div></nav>
 </header>
 <nav class="bottom" aria-label="Các mục">
@@ -254,6 +255,7 @@ input[type=checkbox]{width:18px;height:18px;padding:0;accent-color:var(--accent)
   <a data-m="tra" hidden href="#tra-nhat-ky" data-v="tra-nhat-ky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Nhật ký</span></a>
   <a data-m="tra" hidden href="#tra-danh-muc" data-v="tra-danh-muc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 11v5M9.5 13.5h5"/></svg><span>Danh mục</span></a>
   <a data-m="kd" hidden href="#kiem-dinh" data-v="kiem-dinh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 13a7.97 7.97 0 0 0 0-2l2-1.5-2-3.5-2.4 1a8 8 0 0 0-1.7-1L16 3h-4l-.3 2a8 8 0 0 0-1.7 1l-2.4-1-2 3.5L6.6 11a8 8 0 0 0 0 2l-2 1.5 2 3.5 2.4-1a8 8 0 0 0 1.7 1L9 21h4l.3-2a8 8 0 0 0 1.7-1l2.4 1 2-3.5-2-1.5z"/></svg><span>Kiểm định</span></a>
+  <a data-m="kd" hidden href="#nhan-cap-phat" data-v="nhan-cap-phat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7 12 3 4 7l8 4 8-4Z"/><path d="M4 7v10l8 4 8-4V7"/><path d="M12 11v10"/></svg><span>Nhận/cấp phát</span></a>
 </nav>
 
 <main class="wrap">
@@ -491,6 +493,34 @@ input[type=checkbox]{width:18px;height:18px;padding:0;accent-color:var(--accent)
     </div>
   </section>
 
+  <!-- ===== KIỂM ĐỊNH - NHẬN CÔNG TƠ & CẤP PHÁT (theo seri, cho nhân viên cập nhật) ===== -->
+  <section class="view" id="v-nhan-cap-phat" hidden>
+    <div class="sec-head">
+      <div><h2>Nhận công tơ &amp; cấp phát</h2><p class="hint">Danh sách việc cần làm: công tơ nào đã gửi kiểm định/lập trình nhưng chưa nhận lại, và công tơ nào đã nhận lại nhưng chưa cấp phát cho phương án. Nhập theo từng số seri để theo dõi chính xác.</p></div>
+    </div>
+    <div class="panel">
+      <div class="sec-head"><h2>Cần nhận lại</h2></div>
+      <p class="hint">Các dòng vật tư đã đề nghị kiểm định/lập trình nhưng còn thiếu số lượng nhận lại từ Công ty Thí nghiệm Điện lực. Bấm "Nhập seri" để ghi nhận các công tơ vừa nhận về.</p>
+      <div class="tablewrap" style="margin-top:12px"><table>
+        <thead><tr><th>Tên và quy cách vật tư</th><th>Công trình/phương án · Văn bản</th><th class="n">Đề nghị</th><th class="n">Đã nhận</th><th class="n">Còn phải nhận</th><th></th></tr></thead>
+        <tbody id="ncpNhanBody"></tbody></table></div>
+    </div>
+    <div class="panel">
+      <div class="sec-head"><h2>Đã nhận, chưa cấp phát hết</h2></div>
+      <p class="hint">Các công tơ đã nhận lại (có số seri cụ thể) nhưng chưa cấp phát cho phương án nào. Có thể chọn cấp phát cho đúng phương án gốc hoặc đổi sang phương án khác nếu thực tế điều chuyển.</p>
+      <div class="tablewrap" style="margin-top:12px"><table>
+        <thead><tr><th>Tên và quy cách vật tư</th><th>Công trình/phương án gốc · Văn bản</th><th class="n">Còn trong kho</th><th></th></tr></thead>
+        <tbody id="ncpCapBody"></tbody></table></div>
+    </div>
+    <div class="panel" id="ncpLegacyWrap" hidden>
+      <div class="sec-head"><h2>Đã nhận theo số lượng (chưa có dữ liệu seri)</h2></div>
+      <p class="hint">Các dòng này còn phải cấp phát nhưng số đã nhận trước đây được ghi theo số lượng (không có danh sách seri), nên chưa cấp phát theo seri ở đây được. Vào tab "Kiểm định - Lập trình", bảng "Danh sách đề nghị đang theo dõi" để cập nhật tiếp theo cách cũ.</p>
+      <div class="tablewrap" style="margin-top:12px"><table>
+        <thead><tr><th>Tên và quy cách vật tư</th><th>Công trình/phương án · Văn bản</th><th class="n">Còn phải cấp phát</th></tr></thead>
+        <tbody id="ncpLegacyBody"></tbody></table></div>
+    </div>
+  </section>
+
   <!-- ===== CHUYỂN TRẢ: TỔNG QUAN ===== -->
   <section class="view" id="v-tra-tong-quan" hidden>
     <div class="sec-head">
@@ -686,7 +716,7 @@ input[type=checkbox]{width:18px;height:18px;padding:0;accent-color:var(--accent)
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
 (function(){
-const S={raw:{},isAdmin:false,trashTb:{},trashCp:{},trashVt:{},trashKh:{},tb:{},cp:{},ph:{},vt:{},kh:{},dt:{},dp:{},mcd:{},ct:{},kx:{},pgh:{},congtrinh:{},dnlt:{},dnltdong:{},loaded:{tb:false,cp:false,ph:false,vt:false,kh:false,dt:false,dp:false,mcd:false,ct:false,kx:false,pgh:false,congtrinh:false,dnlt:false,dnltdong:false},editT:null,confirmDelT:null,forceT:false,db:null,user:null,canWrite:true,me:null,names:{},editing:null,confirmDel:null};
+const S={raw:{},isAdmin:false,trashTb:{},trashCp:{},trashVt:{},trashKh:{},tb:{},cp:{},ph:{},vt:{},kh:{},dt:{},dp:{},mcd:{},ct:{},kx:{},pgh:{},congtrinh:{},dnlt:{},dnltdong:{},dnltseri:{},loaded:{tb:false,cp:false,ph:false,vt:false,kh:false,dt:false,dp:false,mcd:false,ct:false,kx:false,pgh:false,congtrinh:false,dnlt:false,dnltdong:false,dnltseri:false},editT:null,confirmDelT:null,forceT:false,db:null,user:null,canWrite:true,me:null,names:{},editing:null,confirmDel:null};
 let FPGH='';
 const $=id=>document.getElementById(id);
 const fmt=n=>(Number(n)||0).toLocaleString('vi-VN');
@@ -830,12 +860,12 @@ async function resolveNames(){
 }
 
 /* ---------- views ---------- */
-const VIEWS=['tong-quan','nhap-phieu','cap-phat','nhat-ky','danh-muc','tra-tong-quan','tra-ghi','tra-chi-tiet','tra-nhat-ky','tra-danh-muc','kiem-dinh','danh-phap','nguoi-dung'];
+const VIEWS=['tong-quan','nhap-phieu','cap-phat','nhat-ky','danh-muc','tra-tong-quan','tra-ghi','tra-chi-tiet','tra-nhat-ky','tra-danh-muc','kiem-dinh','nhan-cap-phat','danh-phap','nguoi-dung'];
 function route(){
   const h=(location.hash||'').slice(1); const v=VIEWS.includes(h)?h:'tong-quan';
   VIEWS.forEach(x=>{$('v-'+x).hidden=x!==v});
   document.querySelectorAll('a[data-v]').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  const md=(v==='danh-phap'||v==='nguoi-dung')?(window.__md||'tn'):v.startsWith('tra-')?'tra':v==='kiem-dinh'?'kd':'tn';window.__md=md;
+  const md=(v==='danh-phap'||v==='nguoi-dung')?(window.__md||'tn'):v.startsWith('tra-')?'tra':(v==='kiem-dinh'||v==='nhan-cap-phat')?'kd':'tn';window.__md=md;
   document.querySelectorAll('a[data-m]').forEach(a=>{a.hidden=a.dataset.m!==md});
   document.querySelectorAll('.mode a').forEach(a=>a.setAttribute('aria-current',a.dataset.mode===md?'true':'false'));
   $('h1Title').innerHTML=md==='tra'?'Chuyển trả <em>công tơ</em>':md==='kd'?'Kiểm định · <em>lập trình</em>':'Tiếp nhận <em>công tơ</em>';
@@ -2393,7 +2423,166 @@ function renderKD(){
   let SLD=0,SLN=0,SLC=0;
   Object.values(S.dnlt||{}).forEach(h=>{const s=dnltStatsOf(h.id);SLD+=s.sld;SLN+=s.sln;SLC+=s.slc});
   if($('kdGiao')){$('kdGiao').innerHTML=fmt(SLD)+' <small>cái</small>';$('kdNhan').innerHTML=fmt(SLN)+' <small>cái</small>';$('kdCapPhat').innerHTML=fmt(SLC)+' <small>cái</small>';$('kdConNhan').innerHTML=fmt(Math.max(SLD-SLN,0))+' <small>cái</small>'}
-  renderCt();renderDnlt();dnRender();
+  renderCt();renderDnlt();dnRender();renderNcp();
+}
+
+/* ---- Nhận công tơ theo seri & cấp phát cho phương án (nhân viên cập nhật hằng ngày) ---- */
+const NCPN={open:new Set(),draft:{},msg:{}};
+const NCPC={open:new Set(),draft:{},msg:{}};
+function ncpNDraft(id){return NCPN.draft[id]||(NCPN.draft[id]={seri:'',ngay:todayISO()})}
+function ncpCDraft(id,d){return NCPC.draft[id]||(NCPC.draft[id]={sel:new Set(),ct:d.congTrinhId,ngay:todayISO()})}
+function dnltseriOfLine(id){return Object.values(S.dnltseri||{}).filter(x=>x.dnltDong===id)}
+function dnltseriKhoOfLine(id){return dnltseriOfLine(id).filter(x=>x.trangThai==='kho')}
+function ncpSeriPool(){const m=new Set();Object.values(S.dnltseri||{}).forEach(x=>m.add(x.seri));return m}
+function ncpParseSeri(text){
+  const {list,bad}=parseSeri(text);
+  const seen=new Set(),dup=new Set();list.forEach(s=>{if(seen.has(s))dup.add(s);seen.add(s)});
+  const pool=ncpSeriPool();const exists=[...seen].filter(s=>pool.has(s));
+  return {list:[...seen],bad,dup:[...dup],exists};
+}
+function ncpNhanLines(){return Object.values(S.dnltdong||{}).filter(d=>dnltLineStat(d).conNhan>0)
+  .sort((a,b)=>{const ha=S.dnlt[a.dnlt]||{},hb=S.dnlt[b.dnlt]||{};return (hb.ngay||'').localeCompare(ha.ngay||'')})}
+function ncpCapLines(){return Object.values(S.dnltdong||{}).filter(d=>dnltseriKhoOfLine(d.id).length>0)
+  .sort((a,b)=>{const ha=S.dnlt[a.dnlt]||{},hb=S.dnlt[b.dnlt]||{};return (hb.ngay||'').localeCompare(ha.ngay||'')})}
+function ncpLegacyLines(){return Object.values(S.dnltdong||{}).filter(d=>{const s=dnltLineStat(d);return s.conCap>0&&dnltseriKhoOfLine(d.id).length<s.conCap})}
+
+function ncpNhanRow(d){
+  const h=S.dnlt[d.dnlt]||{};const ct=S.congtrinh[d.congTrinhId];const s=dnltLineStat(d);
+  const open=NCPN.open.has(d.id);
+  let row='<tr data-ncpn="'+esc(d.id)+'"><td>'+esc(d.ten)+(d.danhPhap?'<div class="det">'+esc(d.danhPhap)+'</div>':'')+'</td>'+
+    '<td>'+(ct?esc(ct.ten):'<span class="rest-pos">Chưa gắn công trình</span>')+'<div class="det">'+esc(h.so||'')+(h.ngay?' · '+dmy(h.ngay):'')+'</div></td>'+
+    '<td class="n">'+fmt(s.sld)+'</td><td class="n">'+fmt(s.sln)+'</td><td class="n"><b>'+fmt(s.conNhan)+'</b></td>'+
+    '<td style="white-space:nowrap">'+(S.canWrite?'<button type="button" class="small primary" data-x="ncpnopen">'+(open?'Đóng':'Nhập seri')+'</button>':'')+'</td></tr>';
+  if(open){
+    const dr=ncpNDraft(d.id);const r=ncpParseSeri(dr.seri);
+    let hint='Chưa nhập seri nào.';
+    if(dr.seri.trim()){
+      hint=fmt(r.list.length)+' seri hợp lệ';
+      if(r.list.length>s.conNhan) hint+=' · vượt số còn phải nhận ('+fmt(s.conNhan)+')';
+      if(r.dup.length) hint+=' · bỏ '+r.dup.length+' seri trùng nhau trong danh sách vừa nhập';
+      if(r.exists.length) hint+=' · '+r.exists.length+' seri đã có trong hệ thống: '+r.exists.slice(0,5).join(', ');
+      if(r.bad.length) hint+=' · dải không hợp lệ: '+r.bad.slice(0,3).join(', ');
+    }
+    row+='<tr class="msel" data-ncpnedit="'+esc(d.id)+'"><td colspan="6"><div class="entry" style="margin-top:4px">'+
+      '<label class="full">Danh sách seri công tơ vừa nhận lại (mỗi seri một dòng hoặc cách nhau bằng dấu phẩy/khoảng trắng; có thể dùng dải, VD 22010001..22010050)<textarea data-e="seri" rows="3" style="width:100%">'+esc(dr.seri)+'</textarea></label>'+
+      '<label>Ngày nhận<input type="date" data-e="ngay" value="'+esc(dr.ngay)+'"></label>'+
+      '<div class="full hint">'+esc(hint)+'</div>'+
+      (NCPN.msg[d.id]?'<div class="full msg err">'+esc(NCPN.msg[d.id])+'</div>':'')+
+      '<div class="full row"><button class="small primary" type="button" data-x="ncpnsave">Lưu đã nhận</button> <button class="small" type="button" data-x="ncpnclose">Hủy</button></div>'+
+      '</div></td></tr>';
+  }
+  return row;
+}
+function ncpCapRow(d){
+  const h=S.dnlt[d.dnlt]||{};const ct=S.congtrinh[d.congTrinhId];
+  const kho=dnltseriKhoOfLine(d.id);const open=NCPC.open.has(d.id);
+  let row='<tr data-ncpc="'+esc(d.id)+'"><td>'+esc(d.ten)+(d.danhPhap?'<div class="det">'+esc(d.danhPhap)+'</div>':'')+'</td>'+
+    '<td>'+(ct?esc(ct.ten):'<span class="rest-pos">Chưa gắn công trình</span>')+'<div class="det">'+esc(h.so||'')+(h.ngay?' · '+dmy(h.ngay):'')+'</div></td>'+
+    '<td class="n"><b>'+fmt(kho.length)+'</b></td>'+
+    '<td style="white-space:nowrap">'+(S.canWrite?'<button type="button" class="small primary" data-x="ncpcopen">'+(open?'Đóng':'Cấp phát')+'</button>':'')+'</td></tr>';
+  if(open){
+    const dr=ncpCDraft(d.id,d);
+    const ctOpts=ctSorted().map(c=>'<option value="'+esc(c.id)+'"'+(dr.ct===c.id?' selected':'')+'>'+esc(c.ten)+(c.soVb?' ('+esc(c.soVb)+')':'')+'</option>').join('');
+    const chips=kho.map(x=>'<span style="display:inline-flex;align-items:center;gap:4px;border:1px solid var(--bd,#ccc);border-radius:6px;padding:3px 6px;font-size:13px"><label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;margin:0"><input type="checkbox" data-seri="'+esc(x.id)+'" '+(dr.sel.has(x.id)?'checked':'')+'>'+esc(x.seri)+'</label><button type="button" class="small" data-x="ncpcdel" data-seri="'+esc(x.id)+'" title="Xóa seri nhập nhầm" style="padding:0 4px;line-height:1.4;border:none;background:none;color:#b42318;cursor:pointer;font-size:14px">×</button></span>').join('');
+    row+='<tr class="msel" data-ncpcedit="'+esc(d.id)+'"><td colspan="4"><div class="entry" style="margin-top:4px">'+
+      '<label class="full">Chọn seri sẽ cấp phát ('+fmt(dr.sel.size)+'/'+fmt(kho.length)+' đã chọn) <button type="button" class="small" data-x="ncpcall">Chọn tất cả</button> <button type="button" class="small" data-x="ncpcnone">Bỏ chọn</button></label>'+
+      '<div class="full" style="display:flex;flex-wrap:wrap;gap:6px">'+(chips||'<span class="hint">Không còn seri nào trong kho của dòng này.</span>')+'</div>'+
+      '<label class="full">Cấp phát cho công trình/phương án<select data-e="ct">'+ctOpts+'</select></label>'+
+      '<label>Ngày cấp phát<input type="date" data-e="ngay" value="'+esc(dr.ngay)+'"></label>'+
+      (dr.ct&&dr.ct!==d.congTrinhId?'<div class="full hint rest-pos">Phương án cấp phát khác với công trình gốc của đề nghị này — kiểm tra kỹ trước khi lưu.</div>':'')+
+      (NCPC.msg[d.id]?'<div class="full msg err">'+esc(NCPC.msg[d.id])+'</div>':'')+
+      '<div class="full row"><button class="small primary" type="button" data-x="ncpcsave">Lưu cấp phát</button> <button class="small" type="button" data-x="ncpcclose">Hủy</button></div>'+
+      '</div></td></tr>';
+  }
+  return row;
+}
+function renderNcp(){
+  const nb=$('ncpNhanBody');if(nb){const list=ncpNhanLines();nb.innerHTML=list.length?list.map(ncpNhanRow).join(''):'<tr><td colspan="6" class="empty">Không còn dòng nào cần nhận.</td></tr>'}
+  const cb=$('ncpCapBody');if(cb){const list=ncpCapLines();cb.innerHTML=list.length?list.map(ncpCapRow).join(''):'<tr><td colspan="4" class="empty">Không còn seri nào đã nhận mà chưa cấp phát hết.</td></tr>'}
+  const lgWrap=$('ncpLegacyWrap');
+  if(lgWrap){const list=ncpLegacyLines();lgWrap.hidden=!list.length;
+    const lg=$('ncpLegacyBody');if(lg) lg.innerHTML=list.map(d=>{const h=S.dnlt[d.dnlt]||{};const ct=S.congtrinh[d.congTrinhId];const s=dnltLineStat(d);
+      return '<tr><td>'+esc(d.ten)+'</td><td>'+(ct?esc(ct.ten):'')+'<div class="det">'+esc(h.so||'')+'</div></td><td class="n">'+fmt(s.conCap)+'</td></tr>'}).join('');
+  }
+}
+async function ncpNhanSave(id){
+  const d=S.dnltdong[id];if(!d)return;const dr=ncpNDraft(id);const s=dnltLineStat(d);
+  const r=ncpParseSeri(dr.seri);
+  if(!r.list.length){NCPN.msg[id]='Chưa nhập seri nào.';renderNcp();return}
+  if(r.bad.length){NCPN.msg[id]='Có dải seri không hợp lệ: '+r.bad.join(', ');renderNcp();return}
+  if(r.exists.length){NCPN.msg[id]='Các seri sau đã có trong hệ thống, kiểm tra lại: '+r.exists.join(', ');renderNcp();return}
+  if(r.list.length>s.conNhan){NCPN.msg[id]='Số seri nhập ('+r.list.length+') vượt số còn phải nhận ('+s.conNhan+').';renderNcp();return}
+  if(!dr.ngay){NCPN.msg[id]='Chọn ngày nhận.';renderNcp();return}
+  if(!S.db)return;
+  try{
+    const batch=S.db.batch();
+    r.list.forEach(seri=>{const ref=S.db.collection('dnltseri').doc();batch.set(ref,{dnltDong:id,dnlt:d.dnlt,congTrinhId:d.congTrinhId,seri,ngayNhan:dr.ngay,trangThai:'kho',congTrinhCapPhatId:'',ngayCapPhat:'',by:S.me||null,createdAt:new Date().toISOString()})});
+    batch.set(S.db.doc('dnltdong/'+id),{slNhan:(Number(d.slNhan)||0)+r.list.length,ngayNhan:dr.ngay},{merge:true});
+    await batch.commit();
+    delete NCPN.draft[id];NCPN.msg[id]='';NCPN.open.delete(id);renderNcp();
+  }catch(err){NCPN.msg[id]='Lưu lỗi: '+(err&&err.code||err);renderNcp()}
+}
+async function ncpCapSave(id){
+  const d=S.dnltdong[id];if(!d)return;const dr=ncpCDraft(id,d);
+  const kho=dnltseriKhoOfLine(id);const sel=kho.filter(x=>dr.sel.has(x.id));
+  if(!sel.length){NCPC.msg[id]='Chọn ít nhất 1 seri để cấp phát.';renderNcp();return}
+  if(!dr.ct){NCPC.msg[id]='Chọn công trình/phương án cấp phát.';renderNcp();return}
+  if(!dr.ngay){NCPC.msg[id]='Chọn ngày cấp phát.';renderNcp();return}
+  if(!S.db)return;
+  try{
+    const batch=S.db.batch();
+    sel.forEach(x=>batch.set(S.db.doc('dnltseri/'+x.id),{trangThai:'capphat',congTrinhCapPhatId:dr.ct,ngayCapPhat:dr.ngay},{merge:true}));
+    batch.set(S.db.doc('dnltdong/'+id),{slCapPhat:(Number(d.slCapPhat)||0)+sel.length,ngayCapPhat:dr.ngay},{merge:true});
+    await batch.commit();
+    delete NCPC.draft[id];NCPC.msg[id]='';NCPC.open.delete(id);renderNcp();
+  }catch(err){NCPC.msg[id]='Lưu lỗi: '+(err&&err.code||err);renderNcp()}
+}
+async function ncpSeriDel(seriId){
+  const rec=S.dnltseri[seriId];if(!rec)return;
+  if(rec.trangThai!=='kho'){alert('Seri này đã cấp phát, không xóa trực tiếp được ở đây.');return}
+  if(!confirm('Xóa seri "'+rec.seri+'" (nhập nhầm)? Số đã nhận của dòng sẽ giảm 1.'))return;
+  const d=S.dnltdong[rec.dnltDong];if(!d)return;
+  if(!S.db)return;
+  try{
+    const batch=S.db.batch();
+    batch.delete(S.db.doc('dnltseri/'+seriId));
+    batch.set(S.db.doc('dnltdong/'+rec.dnltDong),{slNhan:Math.max((Number(d.slNhan)||0)-1,0)},{merge:true});
+    await batch.commit();
+  }catch(err){alert('Xóa lỗi: '+(err&&err.code||err))}
+}
+const ncpNhanBodyEl=$('ncpNhanBody');
+if(ncpNhanBodyEl){
+  ncpNhanBodyEl.addEventListener('click',e=>{
+    const b=e.target.closest('button[data-x]');if(!b)return;const tr=b.closest('tr[data-ncpn],tr[data-ncpnedit]');
+    const id=tr&&(tr.dataset.ncpn||tr.dataset.ncpnedit);if(!id)return;
+    if(b.dataset.x==='ncpnopen'){if(NCPN.open.has(id))NCPN.open.delete(id);else{NCPN.open.add(id);ncpNDraft(id)}NCPN.msg[id]='';renderNcp();return}
+    if(b.dataset.x==='ncpnclose'){NCPN.open.delete(id);delete NCPN.draft[id];NCPN.msg[id]='';renderNcp();return}
+    if(b.dataset.x==='ncpnsave'){ncpNhanSave(id);return}
+  });
+  ncpNhanBodyEl.addEventListener('change',e=>{
+    const f=e.target.dataset.e;if(!f)return;const tr=e.target.closest('tr[data-ncpnedit]');const id=tr&&tr.dataset.ncpnedit;if(!id)return;
+    const dr=ncpNDraft(id);dr[f]=e.target.value;renderNcp();
+  });
+}
+const ncpCapBodyEl=$('ncpCapBody');
+if(ncpCapBodyEl){
+  ncpCapBodyEl.addEventListener('click',e=>{
+    const delB=e.target.closest('button[data-x="ncpcdel"]');
+    if(delB){ncpSeriDel(delB.dataset.seri);return}
+    const b=e.target.closest('button[data-x]');if(!b)return;const tr=b.closest('tr[data-ncpc],tr[data-ncpcedit]');
+    const id=tr&&(tr.dataset.ncpc||tr.dataset.ncpcedit);if(!id)return;const d=S.dnltdong[id];
+    if(b.dataset.x==='ncpcopen'){if(NCPC.open.has(id))NCPC.open.delete(id);else{NCPC.open.add(id);if(d)ncpCDraft(id,d)}NCPC.msg[id]='';renderNcp();return}
+    if(b.dataset.x==='ncpcclose'){NCPC.open.delete(id);delete NCPC.draft[id];NCPC.msg[id]='';renderNcp();return}
+    if(b.dataset.x==='ncpcsave'){ncpCapSave(id);return}
+    if(b.dataset.x==='ncpcall'){if(d){const dr=ncpCDraft(id,d);dnltseriKhoOfLine(id).forEach(x=>dr.sel.add(x.id));renderNcp()}return}
+    if(b.dataset.x==='ncpcnone'){const dr=NCPC.draft[id];if(dr)dr.sel.clear();renderNcp();return}
+  });
+  ncpCapBodyEl.addEventListener('change',e=>{
+    const tr=e.target.closest('tr[data-ncpcedit]');const id=tr&&tr.dataset.ncpcedit;if(!id)return;const d=S.dnltdong[id];if(!d)return;
+    const dr=ncpCDraft(id,d);
+    if(e.target.dataset.seri){const sid=e.target.dataset.seri;if(e.target.checked)dr.sel.add(sid);else dr.sel.delete(sid);renderNcp();return}
+    const f=e.target.dataset.e;if(!f)return;dr[f]=e.target.value;renderNcp();
+  });
 }
 
 /* ---- GHI NHIỀU DÒNG MỘT LẦN ---- */
@@ -2741,7 +2930,7 @@ function recompute(){const R=S.raw;const act=o=>!o.xoa;
     return [t,l,tt,lt]};
   if('tb' in R||'cp' in R){const [t,l,tt,lt]=pick('tb','cp');S.tb=t;S.cp=l;S.trashTb=tt;S.trashCp=lt}
   if('vt' in R||'kh' in R){const [t,l,tt,lt]=pick('vt','kh');S.vt=t;S.kh=l;S.trashVt=tt;S.trashKh=lt}
-  ['ph','dt','dp','mcd','ct','kx','pgh','congtrinh','dnlt','dnltdong'].forEach(k=>{if(k in R)S[k]=R[k]});
+  ['ph','dt','dp','mcd','ct','kx','pgh','congtrinh','dnlt','dnltdong','dnltseri'].forEach(k=>{if(k in R)S[k]=R[k]});
 }
 const FL={tn:{T:'tb',L:'cp',tcol:'thongbao',lcol:'capphat',plan:'serikhn',body:'tbBody',trash:'trashTn',word:'phiếu nhận',refs:id=>phOf(id),done:id=>nhanOf(id),lines:id=>cpOf(id),stats:id=>tbStats(id),sorted:()=>tbSorted(),hanAttr:'data-han',doneW:'đã nhận',slW:'giao'},
   tra:{T:'vt',L:'kh',tcol:'vbtra',lcol:'kehoachtra',plan:'serikh',body:'tVbBody',trash:'trashTra',word:'đợt trả',refs:id=>dtOf(id),done:id=>traOf(id),lines:id=>khOf(id),stats:id=>vtStats(id),sorted:()=>vtSorted(),hanAttr:'data-vhan',doneW:'đã trả',slW:'phải trả'}};
@@ -3175,7 +3364,7 @@ function banner(kind,text){const b=$('banner');b.hidden=false;b.className='msg '
   const done=()=>{if(Object.values(S.loaded).every(Boolean)){clearTimeout(timer);$('banner').hidden=true;setSync('Đã đồng bộ')}};
   const sub=(col,key)=>db.collection(col).onSnapshot(snap=>{const m={};snap.docs.forEach(d=>{m[d.id]={...d.data(),id:d.id}});S.raw[key]=m;recompute();if(!snap.metadata.fromCache)S.loaded[key]=true;done();render();if(key==='ph'||key==='dt')resolveNames()},
     e=>{clearTimeout(timer);setSync('Lỗi kết nối');banner('err','Mất kết nối dữ liệu ('+(e&&e.code||'lỗi')+'). Tải lại trang để kết nối lại.')});
-  sub('thongbao','tb'); sub('capphat','cp'); sub('phieu','ph'); sub('vbtra','vt'); sub('kehoachtra','kh'); sub('dottra','dt'); sub('danhphap','dp'); sub('macandoi','mcd'); sub('chotb','ct'); sub('khxoa','kx'); sub('phieugiaohang','pgh'); sub('congtrinh','congtrinh'); sub('dnlt','dnlt'); sub('dnltdong','dnltdong');
+  sub('thongbao','tb'); sub('capphat','cp'); sub('phieu','ph'); sub('vbtra','vt'); sub('kehoachtra','kh'); sub('dottra','dt'); sub('danhphap','dp'); sub('macandoi','mcd'); sub('chotb','ct'); sub('khxoa','kx'); sub('phieugiaohang','pgh'); sub('congtrinh','congtrinh'); sub('dnlt','dnlt'); sub('dnltdong','dnltdong'); sub('dnltseri','dnltseri');
 })();
 })();
 </script>
