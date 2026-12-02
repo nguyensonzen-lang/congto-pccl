@@ -475,7 +475,7 @@ input[type=checkbox]{width:18px;height:18px;padding:0;accent-color:var(--accent)
     </div>
     <div class="panel">
       <div class="sec-head"><h2>Nhập đề nghị lập trình/kiểm định từ PDF</h2></div>
-      <p class="hint">Thả file PDF "Đề nghị lập trình/kiểm định điện kế" gửi Công ty Thí nghiệm Điện lực. Trang tự đọc kính gửi và bảng vật tư. <b>Số công văn và Ngày văn bản luôn để trống</b> vì hai ô này trên văn bản gốc là dấu/ảnh ký số, phần mềm đọc chữ của PDF không thấy được — vui lòng xem trên văn bản rồi gõ tay. Riêng Tên phương án và Tờ trình đề nghị của Đội chỉ là GỢI Ý đọc từ đoạn "Căn cứ…" trong văn bản (không phải ô dữ liệu rõ ràng, dễ đọc sai) — luôn kiểm tra kỹ rồi mới chọn phương án có sẵn hoặc nhập phương án mới trước khi lưu.</p>
+      <p class="hint">Thả file PDF "Đề nghị lập trình/kiểm định điện kế" gửi Công ty Thí nghiệm Điện lực. Trang tự đọc kính gửi, bảng vật tư và Số công văn/Ngày văn bản (kể cả văn bản ký số qua D-Office). Một số ít văn bản có định dạng khác khiến hai ô này không đọc được, khi đó để trống — vui lòng xem trên văn bản rồi gõ tay. Riêng Tên phương án và Tờ trình đề nghị của Đội chỉ là GỢI Ý đọc từ đoạn "Căn cứ…" trong văn bản (không phải ô dữ liệu rõ ràng, dễ đọc sai) — luôn kiểm tra kỹ rồi mới chọn phương án có sẵn hoặc nhập phương án mới trước khi lưu. Số công văn/Ngày văn bản tự đọc được cũng nên liếc lại một lần trước khi lưu.</p>
       <div class="dropzone" id="dnDrop" style="margin-top:12px">
         <span>Kéo thả file PDF đề nghị vào đây, hoặc</span>
         <label class="filebtn"><input type="file" id="dnFile" accept=".pdf,application/pdf" multiple><span>Chọn file PDF đề nghị</span></label>
@@ -2095,6 +2095,7 @@ async function dnltExtract(file){
   const doc=await lib.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false,disableFontFace:true,verbosity:0}).promise;
   let full='';
   const allItems=[]; // {str,x,y} toàn bộ, dùng để đọc bảng vật tư theo tọa độ cột (bền hơn ghép theo dòng)
+  const annoTexts=[]; // chữ trong các annotation (ô "Số"/"Ngày" ký số thường nằm ở đây, KHÔNG có trong getTextContent thường)
   for(let p=1;p<=Math.min(doc.numPages,10);p++){
     const pg=await doc.getPage(p);const tc=await pg.getTextContent();
     const rows={};
@@ -2106,6 +2107,15 @@ async function dnltExtract(file){
     });
     const ys=Object.keys(rows).map(Number).sort((a,b)=>b-a);
     full+=ys.map(y=>rows[y].sort((a,b)=>a.transform[4]-b.transform[4]).map(i=>i.str).join(' ')).join('\n')+'\n';
+    if(p<=2){try{
+      const ol=await pg.getOperatorList({annotationMode:lib.AnnotationMode.ENABLE});const O=lib.OPS;
+      let inA=false,buf='';
+      ol.fnArray.forEach((fn,i)=>{const a=ol.argsArray[i];
+        if(fn===O.beginAnnotation){inA=true;buf=''}
+        else if(fn===O.endAnnotation){inA=false;if(buf.trim())annoTexts.push(buf.trim())}
+        else if(inA&&(fn===O.showText||fn===O.showSpacedText)){(a[0]||[]).forEach(g=>{if(typeof g==='number'){if(g<-200)buf+=' '}else if(g&&g.unicode!=null)buf+=g.unicode});buf+=' '}
+      });
+    }catch(e){}}
   }
   const norm=full.replace(/[ \t]+/g,' ');
   // "Số:"/"ngày...tháng...năm..." của CHÍNH văn bản này chỉ nằm ở đầu thư (trước "Kính gửi");
@@ -2113,8 +2123,13 @@ async function dnltExtract(file){
   const headerEndIdx=norm.indexOf('Kính gửi');
   const header=headerEndIdx>=0?norm.slice(0,headerEndIdx):norm;
   const g=(re,text)=>{const m=(text===undefined?norm:text).match(re);return m?m[1].trim():''};
-  const so=g(/Số:\s*([0-9]+\/[A-ZĐ0-9\-]+)/,header);
-  const dM=header.match(/ng[àa]y\s+(\d{1,2})\s+th[áa]ng\s+(\d{1,2})\s+n[ăa]m\s+(\d{4})/i);
+  const annoAll=annoTexts.join('\n');
+  // Nhiều văn bản PCCL ký số qua cổng văn phòng điện tử: "Số:" và "ngày...tháng...năm..." trên trang
+  // là ô chữ ký số (annotation), KHÔNG nằm trong lớp chữ thường của trang — phải đọc riêng từ annotation.
+  const so=g(/Số:\s*([0-9]+\/[A-ZĐ0-9\-]+)/,header)||g(/Số:\s*([0-9]+\/[A-ZĐ0-9\-]+)/,annoAll);
+  const dMSrc=header.match(/ng[àa]y\s+(\d{1,2})\s+th[áa]ng\s+(\d{1,2})\s+n[ăa]m\s+(\d{4})/i)
+    ||annoAll.match(/ng[àa]y\s+(\d{1,2})\s+th[áa]ng\s+(\d{1,2})\s+n[ăa]m\s+(\d{4})/i);
+  const dM=dMSrc;
   const ngay=dM?dM[3]+'-'+dM[2].padStart(2,'0')+'-'+dM[1].padStart(2,'0'):'';
   const kinhGui=g(/Kính gửi:\s*(.+)/);
   const veViec=g(/Về việc\s*:?\s*(.+?)\.?\s*(?:\n|$)/i);
