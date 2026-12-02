@@ -2134,10 +2134,12 @@ async function dnltExtract(file){
   const kinhGui=g(/Kính gửi:\s*(.+)/);
   const veViec=g(/Về việc\s*:?\s*(.+?)\.?\s*(?:\n|$)/i);
   let congTrinh=null;
-  const ctRe=/\(\s*S[ốo]\s*:?\s*([0-9]+\/[A-ZĐ0-9\-\/]+)\s+ng[àa]y\s+(\d{1,2})\/(\d{1,2})\/(\d{4})\s*\)/i;
+  // Cho phép khoảng trắng dư quanh dấu "/" (một số phiên bản đọc PDF tách chữ thành
+  // nhiều mẩu nhỏ khiến "2053/QLHTĐĐ" đọc ra thành "2053 /QLHTĐĐ").
+  const ctRe=/\(\s*S[ốo]\s*:?\s*([0-9]+\s*\/\s*[A-ZĐ0-9\-\/\s]+?)\s+ng[àa]y\s+(\d{1,2})\s*\/\s*(\d{1,2})\s*\/\s*(\d{4})\s*\)/i;
   const ctM=norm.match(ctRe);
   if(ctM){
-    const ctSo=ctM[1],ctNgay=ctM[4]+'-'+ctM[3].padStart(2,'0')+'-'+ctM[2].padStart(2,'0');
+    const ctSo=ctM[1].replace(/\s+/g,''),ctNgay=ctM[4]+'-'+ctM[3].padStart(2,'0')+'-'+ctM[2].padStart(2,'0');
     const idx=norm.indexOf(ctM[0]);const before=norm.slice(0,idx);const senStart=before.lastIndexOf('Căn cứ');
     let ten=senStart>=0?before.slice(senStart,idx):'';
     // Bỏ cụm dẫn nhập đầu câu ("Căn cứ vào công tác/việc…") rồi viết hoa chữ đầu, GIỮ NGUYÊN chính tả gốc
@@ -2158,16 +2160,18 @@ async function dnltExtract(file){
     if(!cands.length) return null;
     return cands.reduce((a,b)=>a.x<b.x?a:b); // tiêu đề có thể xuống 2 dòng lệch x -> lấy mép trái (x nhỏ nhất) làm mốc cột
   };
-  const hStt=findHdr(/^Stt$/i);
+  // Lưu ý: nhãn tiêu đề "Stt" đôi khi bị PDF tách thành nhiều mẩu chữ rời (ví dụ "S" + "tt")
+  // tùy phiên bản thư viện đọc PDF, nên KHÔNG dựa vào nhãn "Stt" để xác định cột số thứ tự.
+  // Thay vào đó, cột "ten" làm mốc, và các ô số (1., 2., …) nằm bên TRÁI mốc "ten" trong
+  // vùng thân bảng được coi là số thứ tự dòng.
   const hTen=findHdr(/Tên và|^vật tư$/i);
   const hDp=findHdr(/Danh pháp/i);
   const hDvt=findHdr(/^ĐVT$/i);
   const hSl=findHdr(/^Số$|^Lượng$/i);
   const hGhi=findHdr(/Ghi chú/i);
-  if(hStt&&hDvt&&hSl&&hGhi){
+  if(hTen&&hDvt&&hSl&&hGhi){
     const cols=[
-      {key:'stt',x:hStt.x},
-      {key:'ten',x:hTen?hTen.x:hStt.x+30},
+      {key:'ten',x:hTen.x},
       {key:'dp',x:hDp?hDp.x:null},
       {key:'dvt',x:hDvt.x},
       {key:'sl',x:hSl.x},
@@ -2176,19 +2180,21 @@ async function dnltExtract(file){
     // Gán theo cột có mốc x GẦN NHẤT (khoảng cách tuyệt đối), không dùng mốc giữa hai cột,
     // vì các ô dữ liệu không luôn canh lề trái đúng như chữ tiêu đề (cột hẹp dễ lệch).
     const colOf=(x)=>cols.reduce((best,c)=>Math.abs(x-c.x)<Math.abs(x-best.x)?c:best,cols[0]).key;
-    const headerBottomY=Math.min(...[hStt,hTen,hDp,hDvt,hSl,hGhi].filter(Boolean).map(h=>h.y));
+    const headerBottomY=Math.min(...[hTen,hDp,hDvt,hSl,hGhi].filter(Boolean).map(h=>h.y));
     const termItem=allItems.filter(it=>it.y<headerBottomY-0.5&&/Trân trọng|^Cộng\b/i.test(it.str.trim()))
       .reduce((a,b)=>(!a||b.y>a.y?b:a),null);
     const termY=termItem?termItem.y:-Infinity;
     const bodyItems=allItems.filter(it=>it.y<headerBottomY-0.5&&it.y>termY+0.5);
-    const sttItems=bodyItems.filter(it=>colOf(it.x)==='stt'&&/^\d{1,2}\.?$/.test(it.str.trim()))
+    // Bắt buộc có dấu chấm ("1.", "2.", …) để không nhầm với số lẻ nằm trong tên vật tư
+    // xuống dòng (ví dụ "200/5A" bị tách chữ thành "2" "0" "0/5A" ở dòng dưới).
+    const sttItems=bodyItems.filter(it=>it.x<hTen.x-0.5&&/^\d{1,2}\.$/.test(it.str.trim()))
       .sort((a,b)=>b.y-a.y);
     sttItems.forEach(s=>{
       const byCol={ten:[],dp:[],dvt:[],sl:[],ghi:[]};
       bodyItems.forEach(it=>{
         if(it===s)return;
+        if(sttItems.includes(it))return; // bỏ qua số thứ tự của dòng khác
         const k=colOf(it.x);
-        if(k==='stt')return; // bỏ qua chữ số/ký tự rơi vào cột Stt của dòng khác
         // gán vào Stt gần nhất theo y (bền với ô bị xuống dòng lệch baseline)
         let nearest=sttItems[0],best=Infinity;
         sttItems.forEach(cs=>{const d=Math.abs(it.y-cs.y);if(d<best){best=d;nearest=cs}});
