@@ -498,6 +498,7 @@ input[type=checkbox]{width:18px;height:18px;padding:0;accent-color:var(--accent)
     <div class="sec-head">
       <div><h2>Nhận công tơ &amp; cấp phát</h2><p class="hint">Danh sách việc cần làm: công tơ nào đã gửi kiểm định/lập trình nhưng chưa nhận lại, và công tơ nào đã nhận lại nhưng chưa cấp phát cho phương án. Nhập theo từng số seri để theo dõi chính xác.</p></div>
     </div>
+    <div class="msg" id="ncpOkMsg" hidden style="margin:0 0 12px"></div>
     <div class="panel">
       <div class="sec-head"><h2>Cần nhận lại</h2></div>
       <p class="hint">Các dòng vật tư đã đề nghị kiểm định/lập trình nhưng còn thiếu số lượng nhận lại từ Công ty Thí nghiệm Điện lực. Bấm "Nhập seri" để ghi nhận các công tơ vừa nhận về.</p>
@@ -2136,7 +2137,13 @@ async function dnltExtract(file){
       const ry=Math.round(y/2)*2;(rows[ry]=rows[ry]||[]).push(it);
     });
     const ys=Object.keys(rows).map(Number).sort((a,b)=>b-a);
-    full+=ys.map(y=>rows[y].sort((a,b)=>a.transform[4]-b.transform[4]).map(i=>i.str).join(' ')).join('\n')+'\n';
+    // Ghép các mẩu chữ trong cùng một dòng theo KHOẢNG CÁCH TỌA ĐỘ thực tế thay vì luôn chèn dấu cách:
+    // một số cụm chữ (thường là tên công trình/phương án trong đoạn "Căn cứ…") bị PDF tách thành nhiều
+    // mẩu rất nhỏ (có khi từng chữ cái một) nhưng vẫn DÍNH LIỀN nhau trong văn bản gốc (khoảng cách ~0),
+    // nếu cứ nối bằng dấu cách sẽ ra chữ bị "giãn" sai chính tả (vd "Trung t âm" thay vì "Trung tâm").
+    const joinRow=arr=>{let out='',prevEnd=null;arr.forEach(it=>{const x=it.transform[4];
+      if(prevEnd!=null&&x-prevEnd>1)out+=' ';out+=it.str;prevEnd=x+(it.width||0)});return out};
+    full+=ys.map(y=>joinRow(rows[y].sort((a,b)=>a.transform[4]-b.transform[4]))).join('\n')+'\n';
     if(p<=2){try{
       const ol=await pg.getOperatorList({annotationMode:lib.AnnotationMode.ENABLE});const O=lib.OPS;
       let inA=false,buf='';
@@ -2175,6 +2182,9 @@ async function dnltExtract(file){
     // Bỏ cụm dẫn nhập đầu câu ("Căn cứ vào công tác/việc…") rồi viết hoa chữ đầu, GIỮ NGUYÊN chính tả gốc
     // của phần còn lại đúng như trong văn bản PDF (không tự sửa chính tả của Đội).
     ten=ten.replace(/\s+/g,' ').replace(/^Căn cứ\s*(vào\s*)?(công tác\s*|việc\s*)?/i,'').replace(/[;:.\s]+$/,'').trim();
+    // Phòng hờ: nếu không tìm thấy "Căn cứ" hợp lý ngay trước (vd văn bản không có cụm này, hoặc
+    // cách dòng quá xa), câu gợi ý sẽ quá dài và vô nghĩa — bỏ gợi ý thay vì hiện chữ rác cho người dùng.
+    if(ten.length>160) ten='';
     if(ten) ten=ten.charAt(0).toUpperCase()+ten.slice(1);
     congTrinh={so:ctSo,ngay:ctNgay,ten};
   }
@@ -2429,8 +2439,15 @@ function renderKD(){
 /* ---- Nhận công tơ theo seri & cấp phát cho phương án (nhân viên cập nhật hằng ngày) ---- */
 const NCPN={open:new Set(),draft:{},msg:{}};
 const NCPC={open:new Set(),draft:{},msg:{}};
-function ncpNDraft(id){return NCPN.draft[id]||(NCPN.draft[id]={seri:'',ngay:todayISO()})}
-function ncpCDraft(id,d){return NCPC.draft[id]||(NCPC.draft[id]={sel:new Set(),ct:d.congTrinhId,ngay:todayISO()})}
+function ncpNDraft(id){return NCPN.draft[id]||(NCPN.draft[id]={seri:'',ngay:todayISO(),nguoi:lsGet('ncp_nguoi')||'',ghi:''})}
+function ncpCDraft(id,d){return NCPC.draft[id]||(NCPC.draft[id]={sel:new Set(),ct:d.congTrinhId,ngay:todayISO(),nguoi:lsGet('ncp_nguoi')||'',ghi:''})}
+function ncpGenPhieu(){
+  const d=new Date();const ymd=d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate());
+  const prefix='CP-'+ymd+'-';const used=new Set();
+  Object.values(S.dnltseri||{}).forEach(x=>{if(x.phieuCapPhat&&x.phieuCapPhat.indexOf(prefix)===0)used.add(x.phieuCapPhat)});
+  let n=1;while(used.has(prefix+String(n).padStart(2,'0')))n++;
+  return prefix+String(n).padStart(2,'0');
+}
 function dnltseriOfLine(id){return Object.values(S.dnltseri||{}).filter(x=>x.dnltDong===id)}
 function dnltseriKhoOfLine(id){return dnltseriOfLine(id).filter(x=>x.trangThai==='kho')}
 function ncpSeriPool(){const m=new Set();Object.values(S.dnltseri||{}).forEach(x=>m.add(x.seri));return m}
@@ -2466,6 +2483,8 @@ function ncpNhanRow(d){
     row+='<tr class="msel" data-ncpnedit="'+esc(d.id)+'"><td colspan="6"><div class="entry" style="margin-top:4px">'+
       '<label class="full">Danh sách seri công tơ vừa nhận lại (mỗi seri một dòng hoặc cách nhau bằng dấu phẩy/khoảng trắng; có thể dùng dải, VD 22010001..22010050)<textarea data-e="seri" rows="3" style="width:100%">'+esc(dr.seri)+'</textarea></label>'+
       '<label>Ngày nhận<input type="date" data-e="ngay" value="'+esc(dr.ngay)+'"></label>'+
+      '<label>Người nhận<input type="text" data-e="nguoi" autocomplete="name" value="'+esc(dr.nguoi)+'"></label>'+
+      '<label class="full">Ghi chú<input type="text" data-e="ghi" value="'+esc(dr.ghi)+'"></label>'+
       '<div class="full hint">'+esc(hint)+'</div>'+
       (NCPN.msg[d.id]?'<div class="full msg err">'+esc(NCPN.msg[d.id])+'</div>':'')+
       '<div class="full row"><button class="small primary" type="button" data-x="ncpnsave">Lưu đã nhận</button> <button class="small" type="button" data-x="ncpnclose">Hủy</button></div>'+
@@ -2489,6 +2508,9 @@ function ncpCapRow(d){
       '<div class="full" style="display:flex;flex-wrap:wrap;gap:6px">'+(chips||'<span class="hint">Không còn seri nào trong kho của dòng này.</span>')+'</div>'+
       '<label class="full">Cấp phát cho công trình/phương án<select data-e="ct">'+ctOpts+'</select></label>'+
       '<label>Ngày cấp phát<input type="date" data-e="ngay" value="'+esc(dr.ngay)+'"></label>'+
+      '<label>Người cấp phát<input type="text" data-e="nguoi" autocomplete="name" value="'+esc(dr.nguoi)+'"></label>'+
+      '<label class="full">Ghi chú<input type="text" data-e="ghi" value="'+esc(dr.ghi)+'"></label>'+
+      '<div class="full hint">Số phiếu cấp phát sẽ tự tạo khi lưu: <b>'+esc(ncpGenPhieu())+'</b> (dùng để tra cứu sau này: ai nhận, cấp ngày nào, theo phiếu nào)</div>'+
       (dr.ct&&dr.ct!==d.congTrinhId?'<div class="full hint rest-pos">Phương án cấp phát khác với công trình gốc của đề nghị này — kiểm tra kỹ trước khi lưu.</div>':'')+
       (NCPC.msg[d.id]?'<div class="full msg err">'+esc(NCPC.msg[d.id])+'</div>':'')+
       '<div class="full row"><button class="small primary" type="button" data-x="ncpcsave">Lưu cấp phát</button> <button class="small" type="button" data-x="ncpcclose">Hủy</button></div>'+
@@ -2514,12 +2536,15 @@ async function ncpNhanSave(id){
   if(r.list.length>s.conNhan){NCPN.msg[id]='Số seri nhập ('+r.list.length+') vượt số còn phải nhận ('+s.conNhan+').';renderNcp();return}
   if(!dr.ngay){NCPN.msg[id]='Chọn ngày nhận.';renderNcp();return}
   if(!S.db)return;
+  const nguoi=(dr.nguoi||'').trim(),ghi=(dr.ghi||'').trim();
   try{
     const batch=S.db.batch();
-    r.list.forEach(seri=>{const ref=S.db.collection('dnltseri').doc();batch.set(ref,{dnltDong:id,dnlt:d.dnlt,congTrinhId:d.congTrinhId,seri,ngayNhan:dr.ngay,trangThai:'kho',congTrinhCapPhatId:'',ngayCapPhat:'',by:S.me||null,createdAt:new Date().toISOString()})});
+    r.list.forEach(seri=>{const ref=S.db.collection('dnltseri').doc();batch.set(ref,{dnltDong:id,dnlt:d.dnlt,congTrinhId:d.congTrinhId,seri,ngayNhan:dr.ngay,nguoiNhan:nguoi,ghiChuNhan:ghi,trangThai:'kho',congTrinhCapPhatId:'',ngayCapPhat:'',by:S.me||null,createdAt:new Date().toISOString()})});
     batch.set(S.db.doc('dnltdong/'+id),{slNhan:(Number(d.slNhan)||0)+r.list.length,ngayNhan:dr.ngay},{merge:true});
     await batch.commit();
+    lsSet('ncp_nguoi',nguoi);
     delete NCPN.draft[id];NCPN.msg[id]='';NCPN.open.delete(id);renderNcp();
+    showMsg('ncpOkMsg','ok','Đã lưu nhận '+fmt(r.list.length)+' seri'+(nguoi?' (người nhận: '+nguoi+')':'')+'.');
   }catch(err){NCPN.msg[id]='Lưu lỗi: '+(err&&err.code||err);renderNcp()}
 }
 async function ncpCapSave(id){
@@ -2529,12 +2554,16 @@ async function ncpCapSave(id){
   if(!dr.ct){NCPC.msg[id]='Chọn công trình/phương án cấp phát.';renderNcp();return}
   if(!dr.ngay){NCPC.msg[id]='Chọn ngày cấp phát.';renderNcp();return}
   if(!S.db)return;
+  const nguoi=(dr.nguoi||'').trim(),ghi=(dr.ghi||'').trim();
+  const phieu=ncpGenPhieu();
   try{
     const batch=S.db.batch();
-    sel.forEach(x=>batch.set(S.db.doc('dnltseri/'+x.id),{trangThai:'capphat',congTrinhCapPhatId:dr.ct,ngayCapPhat:dr.ngay},{merge:true}));
+    sel.forEach(x=>batch.set(S.db.doc('dnltseri/'+x.id),{trangThai:'capphat',congTrinhCapPhatId:dr.ct,ngayCapPhat:dr.ngay,nguoiCapPhat:nguoi,ghiChuCapPhat:ghi,phieuCapPhat:phieu},{merge:true}));
     batch.set(S.db.doc('dnltdong/'+id),{slCapPhat:(Number(d.slCapPhat)||0)+sel.length,ngayCapPhat:dr.ngay},{merge:true});
     await batch.commit();
+    lsSet('ncp_nguoi',nguoi);
     delete NCPC.draft[id];NCPC.msg[id]='';NCPC.open.delete(id);renderNcp();
+    showMsg('ncpOkMsg','ok','Đã lưu cấp phát '+fmt(sel.length)+' seri'+(nguoi?' (người cấp phát: '+nguoi+')':'')+'. Số phiếu: '+phieu+'.');
   }catch(err){NCPC.msg[id]='Lưu lỗi: '+(err&&err.code||err);renderNcp()}
 }
 async function ncpSeriDel(seriId){
