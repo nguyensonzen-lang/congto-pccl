@@ -2439,7 +2439,7 @@ function renderKD(){
 /* ---- Nhận công tơ theo seri & cấp phát cho phương án (nhân viên cập nhật hằng ngày) ---- */
 const NCPN={open:new Set(),draft:{},msg:{}};
 const NCPC={open:new Set(),draft:{},msg:{}};
-function ncpNDraft(id){return NCPN.draft[id]||(NCPN.draft[id]={seri:'',ngay:todayISO(),nguoi:lsGet('ncp_nguoi')||'',ghi:''})}
+function ncpNDraft(id){return NCPN.draft[id]||(NCPN.draft[id]={seri:'',sl:'',ngay:todayISO(),nguoi:lsGet('ncp_nguoi')||'',ghi:''})}
 function ncpCDraft(id,d){return NCPC.draft[id]||(NCPC.draft[id]={sel:new Set(),ct:d.congTrinhId,ngay:todayISO(),nguoi:lsGet('ncp_nguoi')||'',ghi:''})}
 function ncpGenPhieu(){
   const d=new Date();const ymd=d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate());
@@ -2472,6 +2472,7 @@ function ncpNhanRow(d){
     '<td style="white-space:nowrap">'+(S.canWrite?'<button type="button" class="small primary" data-x="ncpnopen">'+(open?'Đóng':'Nhập seri')+'</button>':'')+'</td></tr>';
   if(open){
     const dr=ncpNDraft(d.id);const r=ncpParseSeri(dr.seri);
+    const slOk=dr.sl===''||Number(dr.sl)===r.list.length;
     let hint='Chưa nhập seri nào.';
     if(dr.seri.trim()){
       hint=fmt(r.list.length)+' seri hợp lệ';
@@ -2480,12 +2481,14 @@ function ncpNhanRow(d){
       if(r.exists.length) hint+=' · '+r.exists.length+' seri đã có trong hệ thống: '+r.exists.slice(0,5).join(', ');
       if(r.bad.length) hint+=' · dải không hợp lệ: '+r.bad.slice(0,3).join(', ');
     }
+    if(dr.sl!==''&&!slOk) hint+=' · <b>Số lượng nhận ('+esc(dr.sl)+') không khớp số seri đã nhập ('+fmt(r.list.length)+')</b>';
     row+='<tr class="msel" data-ncpnedit="'+esc(d.id)+'"><td colspan="6"><div class="entry" style="margin-top:4px">'+
-      '<label class="full">Danh sách seri công tơ vừa nhận lại (mỗi seri một dòng hoặc cách nhau bằng dấu phẩy/khoảng trắng; có thể dùng dải, VD 22010001..22010050)<textarea data-e="seri" rows="3" style="width:100%">'+esc(dr.seri)+'</textarea></label>'+
       '<label>Ngày nhận<input type="date" data-e="ngay" value="'+esc(dr.ngay)+'"></label>'+
+      '<label>Số lượng nhận (cái)<div class="row" style="flex-wrap:nowrap"><input type="number" data-e="sl" min="1" step="1" inputmode="numeric" value="'+esc(dr.sl)+'" placeholder="Để trống nếu theo số seri"><button type="button" class="small" data-x="ncpnsldu">Nhận đủ</button></div></label>'+
       '<label>Người nhận<input type="text" data-e="nguoi" autocomplete="name" value="'+esc(dr.nguoi)+'"></label>'+
       '<label class="full">Ghi chú<input type="text" data-e="ghi" value="'+esc(dr.ghi)+'"></label>'+
-      '<div class="full hint">'+esc(hint)+'</div>'+
+      '<label class="full">Danh sách seri công tơ vừa nhận lại (mỗi seri một dòng hoặc cách nhau bằng dấu phẩy/khoảng trắng; có thể dùng dải, VD 22010001..22010050). Nếu chưa biết đủ seri, có thể để trống hoặc nhập thiếu rồi quay lại bổ sung sau — dòng này sẽ còn hiển thị ở "Cần nhận lại" cho đến khi đủ số seri.<textarea data-e="seri" rows="3" style="width:100%">'+esc(dr.seri)+'</textarea></label>'+
+      '<div class="full hint">'+hint+'</div>'+
       (NCPN.msg[d.id]?'<div class="full msg err">'+esc(NCPN.msg[d.id])+'</div>':'')+
       '<div class="full row"><button class="small primary" type="button" data-x="ncpnsave">Lưu đã nhận</button> <button class="small" type="button" data-x="ncpnclose">Hủy</button></div>'+
       '</div></td></tr>';
@@ -2534,6 +2537,7 @@ async function ncpNhanSave(id){
   if(r.bad.length){NCPN.msg[id]='Có dải seri không hợp lệ: '+r.bad.join(', ');renderNcp();return}
   if(r.exists.length){NCPN.msg[id]='Các seri sau đã có trong hệ thống, kiểm tra lại: '+r.exists.join(', ');renderNcp();return}
   if(r.list.length>s.conNhan){NCPN.msg[id]='Số seri nhập ('+r.list.length+') vượt số còn phải nhận ('+s.conNhan+').';renderNcp();return}
+  if(dr.sl!==''&&Number(dr.sl)!==r.list.length){NCPN.msg[id]='Số lượng nhận ('+dr.sl+') không khớp số seri đã nhập ('+r.list.length+'). Kiểm tra lại trước khi lưu.';renderNcp();return}
   if(!dr.ngay){NCPN.msg[id]='Chọn ngày nhận.';renderNcp();return}
   if(!S.db)return;
   const nguoi=(dr.nguoi||'').trim(),ghi=(dr.ghi||'').trim();
@@ -2587,6 +2591,7 @@ if(ncpNhanBodyEl){
     if(b.dataset.x==='ncpnopen'){if(NCPN.open.has(id))NCPN.open.delete(id);else{NCPN.open.add(id);ncpNDraft(id)}NCPN.msg[id]='';renderNcp();return}
     if(b.dataset.x==='ncpnclose'){NCPN.open.delete(id);delete NCPN.draft[id];NCPN.msg[id]='';renderNcp();return}
     if(b.dataset.x==='ncpnsave'){ncpNhanSave(id);return}
+    if(b.dataset.x==='ncpnsldu'){const dd=S.dnltdong[id];if(dd){const dr=ncpNDraft(id);dr.sl=String(dnltLineStat(dd).conNhan);NCPN.msg[id]='';renderNcp()}return}
   });
   ncpNhanBodyEl.addEventListener('change',e=>{
     const f=e.target.dataset.e;if(!f)return;const tr=e.target.closest('tr[data-ncpnedit]');const id=tr&&tr.dataset.ncpnedit;if(!id)return;
